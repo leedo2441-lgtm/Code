@@ -372,6 +372,8 @@ $('#xval').addEventListener('input',draw);$('#nval').addEventListener('input',dr
 
 let authMode='signup';
 const authStoreKey='calc-lab-demo-account-v1';const sessionKey='calc-lab-browser-session-v1';let currentUser='',currentUserId='';
+function getAccounts(){try{return JSON.parse(localStorage.getItem(authStoreKey)||'{}')}catch(_){return {}}}
+function saveAccounts(accounts){localStorage.setItem(authStoreKey,JSON.stringify(accounts||{}))}
 function showAuth(mode){authMode=mode;$('#auth-title').textContent=mode==='signup'?'회원가입':'로그인';$('#auth-description').textContent=mode==='signup'?'사용자 ID와 비밀번호로 계정을 만들어.':'사용자 ID와 비밀번호로 로그인해.';$('#auth-id').style.display='block';$('#auth-id').value='';$('#auth-submit').textContent=mode==='signup'?'가입하기':'로그인';$('#auth-switch').textContent=mode==='signup'?'로그인으로':'회원가입으로';$('#auth-status').textContent='';$('#auth-pass').value='';$('#auth').classList.add('open')}
 async function digest(text){const bytes=new TextEncoder().encode(text);const hash=await crypto.subtle.digest('SHA-256',bytes);return Array.from(new Uint8Array(hash)).map(v=>v.toString(16).padStart(2,'0')).join('')}
 $('#start')?.addEventListener('click',()=>$('#intro').classList.add('hide'));$('#math-disc').addEventListener('click',()=>$('#hub-menu').classList.toggle('open'));
