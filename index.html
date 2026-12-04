@@ -447,6 +447,13 @@ document.addEventListener('click',function(e){
  const orb=e.target.closest('#math-disc,#quiz-disc,#admin-disc,#account-disc');
  if(orb){
   e.preventDefault();e.stopImmediatePropagation();
+  if(orb.id==='quiz-disc'){enterQuiz();return;}
+  if(orb.id==='admin-disc'){
+   document.querySelectorAll('.hub-menu.open').forEach(el=>el.classList.remove('open'));
+   document.querySelectorAll('.disc-menu-wrap.menu-active').forEach(el=>el.classList.remove('menu-active'));
+   if(!currentUser)showAuth('login');else $('#admin-auth').classList.add('open');
+   return;
+  }
   const wrap=orb.closest('.disc-menu-wrap');
   const menu=wrap&&wrap.querySelector('.hub-menu');
   if(!menu)return;
