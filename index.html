@@ -209,7 +209,7 @@ input[type=range]:focus-visible{outline-offset:5px}
 <div id="site-announcement" role="button" tabindex="0" aria-label="공지 및 역대 공지 보기"><strong>📢 <span id="announcement-title"></span></strong><span id="announcement-content"></span><small style="display:block;margin-top:4px;font-size:11px;opacity:.7">눌러서 역대 공지 보기</small></div><div id="announcement-history-modal" aria-modal="true" role="dialog"><div class="history-shell"><button class="history-close" id="announcement-history-close" type="button">닫기 ✕</button><h2>📢 역대 공지</h2><div id="announcement-history-list"></div></div></div>
 <div id="intro"><div class="intro-inner"><div class="intro-kicker">VISUAL MATHEMATICS LAB</div><h1>미적분 탐구실</h1><p class="intro-sub">중앙의 수학 원판을 눌러 원하는 도구를 선택해.</p><div class="formula-rain" aria-hidden="true"><span style="--x:8%;--y:12%;--delay:0s">limₕ→₀</span><span style="--x:65%;--y:20%;--delay:.7s">∫ₐᵇ f(x)dx</span><span style="--x:28%;--y:62%;--delay:1.4s">d/dx xⁿ</span><span style="--x:76%;--y:65%;--delay:2.1s">∇f(x,y,z)</span></div><div class="disc-pair"><div class="disc-menu-wrap"><button class="math-disc" id="math-disc" aria-label="수학 메뉴 열기"><span>d/dx</span><i>∫</i></button><div class="hub-menu" id="hub-menu" aria-label="계산 도구 메뉴"><button class="menu-up" data-dest="calculator">함수 계산기</button><button class="menu-up-right" data-dest="epsilon">엡실론-델타 논법</button><button class="menu-right" data-dest="integral">적분 원리</button><button class="menu-down-right" data-dest="history">미적분이란?</button><button class="menu-down" data-dest="3d">삼차원 함수 계산기</button><button class="menu-left" data-dest="derivative">미분 원리</button></div></div><div class="disc-menu-wrap quiz-disc-wrap"><button class="math-disc quiz-disc" id="quiz-disc" aria-label="퀴즈 메뉴 열기"><span>QUIZ</span><i>?</i></button><div class="hub-menu quiz-hub-menu" id="quiz-hub-menu" aria-label="퀴즈 메뉴"><button class="menu-up" id="quiz-open">오늘의 퀴즈</button></div></div><div class="disc-menu-wrap admin-disc-wrap"><button class="math-disc admin-disc" id="admin-disc" aria-label="관리자 메뉴 열기"><span>ADMIN</span><i>⌘</i></button><div class="hub-menu admin-hub-menu" id="admin-hub-menu" aria-label="관리자 메뉴"><button class="menu-up" id="admin-open">관리자 로그인</button><button class="menu-down" id="admin-status-open">권한 상태</button><button class="menu-left" id="admin-manage-open">관리자 설정</button></div></div><div class="disc-menu-wrap account-disc-wrap"><button class="math-disc account-disc" id="account-disc" aria-label="계정 메뉴 열기"><span>ACCOUNT</span><i>◎</i></button><div class="hub-menu account-hub-menu" id="account-hub-menu" aria-label="계정 메뉴"><button class="menu-up" id="open-signup">회원가입</button><button class="menu-down" id="open-login">로그인</button></div></div></div></div></div><section id="quizPage"><div class="quiz-page-shell"><button id="quiz-home-return" type="button">← 홈으로</button><div class="quiz-page-heading"><div class="quiz-kicker">DAILY CHALLENGE</div><h1>오늘의 퀴즈</h1><p>오늘 출제된 수학 문제를 풀어 봐.</p></div><section id="today-quiz" class="today-quiz quiz-panel open"><p id="today-quiz-question">아직 오늘의 퀴즈가 출제되지 않았어.</p><input id="today-quiz-answer-input" type="text" placeholder="정답을 입력해 줘" autocomplete="off"><button id="today-quiz-submit" type="button">정답 제출</button><p id="today-quiz-result" class="quiz-result" aria-live="polite"></p></section><button id="quiz-history-toggle" class="history-toggle" type="button">역대 퀴즈 보기</button><section id="quiz-history-section" class="history-shell" style="display:none;margin-top:18px"><h2>📚 역대 퀴즈</h2><div id="quiz-history-list"></div></section></div></section></div></div>
 <div id="auth" role="dialog" aria-modal="true" aria-labelledby="auth-title"><div class="auth-card"><button id="auth-close" type="button" style="float:right;background:transparent;border:0;color:#9eacc2;font-size:20px">✕</button><h2 id="auth-title">회원가입</h2><p id="auth-description">사용자 ID와 비밀번호로 계정을 만들어.</p><input id="auth-id" type="text" placeholder="사용자 ID (영문·숫자·_·-)" autocomplete="username" maxlength="20"><input id="auth-pass" type="password" minlength="8" placeholder="비밀번호 (8자 이상)" autocomplete="current-password"><div class="auth-status" id="auth-status" aria-live="polite"></div><div class="auth-actions"><button id="auth-submit" type="button">가입하기</button><button class="secondary" id="auth-switch" type="button">로그인으로</button></div><p class="auth-note">이메일 주소 없이 사용자 ID로 가입하고 로그인해.</p></div></div>
-<div id="admin-auth" class="admin-overlay" role="dialog" aria-modal="true" aria-labelledby="admin-title"><div class="admin-card"><h2 id="admin-title">관리자 인증</h2><p>로그인한 계정에서 관리자 키를 한 번 인증하면 해당 계정에 관리자 권한이 영구 저장돼.</p><input id="admin-key-input" type="password" placeholder="고정 관리자 키" autocomplete="off"><div class="admin-status" id="admin-auth-status"></div><div class="admin-actions"><button id="admin-verify">관리자 인증</button><button class="secondary" id="admin-close">닫기</button></div><p>회원가입 또는 로그인을 먼저 해야 인증할 수 있어. 권한은 이 브라우저의 계정에 저장돼.</p></div></div><div id="admin-panel" class="admin-overlay" role="dialog" aria-modal="true" aria-labelledby="admin-panel-title"><div class="admin-card admin-wide"><h2 id="admin-panel-title">관리자 센터</h2><p id="admin-panel-status">계정의 관리자 권한을 확인하는 중이야.</p><div class="admin-section"><h3>공유 게시 인증</h3><p>Supabase 관리자 계정으로 로그인해야 모든 방문자에게 게시돼.</p><input id="supabase-admin-email" type="email" placeholder="관리자 이메일" autocomplete="username"><input id="supabase-admin-password" type="password" placeholder="관리자 비밀번호" autocomplete="current-password"><div class="admin-actions"><button id="supabase-admin-signup" type="button">계정 만들기</button><button id="supabase-admin-login" type="button">로그인</button><button id="supabase-admin-logout" class="secondary" type="button">로그아웃</button></div><p id="supabase-auth-status" class="admin-status">공유 게시 인증 상태를 확인해 줘.</p></div><div class="admin-section"><h3>관리자 키 변경</h3><input id="admin-current-key" type="password" placeholder="현재 관리자 키"><input id="admin-new-key" type="password" placeholder="새 관리자 키"><input id="admin-new-key-confirm" type="password" placeholder="새 관리자 키 확인"><button id="admin-key-change">관리자 키 변경</button><p id="admin-key-status" class="admin-status"></p></div><div class="admin-section"><h3>오늘의 퀴즈 출제</h3><input id="quiz-question-input" placeholder="문제 내용"><input id="quiz-answer-input" placeholder="정답"><textarea id="quiz-explanation-input" placeholder="해설 (선택)" rows="3"></textarea><button id="quiz-publish">오늘의 퀴즈 게시</button><p id="quiz-admin-status" class="admin-status"></p></div><div class="admin-section"><h3>사이트 공지 등록</h3><input id="announcement-title-input" placeholder="공지 제목"><textarea id="announcement-content-input" placeholder="공지 내용" rows="3"></textarea><button id="announcement-publish">공지 게시</button><p id="announcement-admin-status" class="admin-status"></p></div><div class="admin-actions"><button id="admin-recheck">권한 재확인</button><button class="secondary" id="admin-panel-close">닫기</button></div></div></div><header><div class="eyebrow">VISUAL MATHEMATICS LAB · 02</div><h1 id="page-title">함수 계산기</h1><p id="page-description" class="page-description">함수식을 입력하고 그래프를 자유롭게 탐색해.</p>
+<div id="admin-auth" class="admin-overlay" role="dialog" aria-modal="true" aria-labelledby="admin-title"><div class="admin-card"><h2 id="admin-title">관리자 인증</h2><p>로그인한 계정에서 관리자 키를 한 번 인증하면 해당 계정에 관리자 권한이 영구 저장돼.</p><input id="admin-key-input" type="password" placeholder="고정 관리자 키" autocomplete="off"><div class="admin-status" id="admin-auth-status"></div><div class="admin-actions"><button id="admin-verify">관리자 인증</button><button class="secondary" id="admin-close">닫기</button></div><p>회원가입 또는 로그인을 먼저 해야 인증할 수 있어. 권한은 이 브라우저의 계정에 저장돼.</p></div></div><div id="admin-panel" class="admin-overlay" role="dialog" aria-modal="true" aria-labelledby="admin-panel-title"><div class="admin-card admin-wide"><h2 id="admin-panel-title">관리자 센터</h2><p id="admin-panel-status">계정의 관리자 권한을 확인하는 중이야.</p><div class="admin-section"><h3>관리자 키 변경</h3><input id="admin-current-key" type="password" placeholder="현재 관리자 키"><input id="admin-new-key" type="password" placeholder="새 관리자 키"><input id="admin-new-key-confirm" type="password" placeholder="새 관리자 키 확인"><button id="admin-key-change">관리자 키 변경</button><p id="admin-key-status" class="admin-status"></p></div><div class="admin-section"><h3>오늘의 퀴즈 출제</h3><input id="quiz-question-input" placeholder="문제 내용"><input id="quiz-answer-input" placeholder="정답"><textarea id="quiz-explanation-input" placeholder="해설 (선택)" rows="3"></textarea><button id="quiz-publish">오늘의 퀴즈 게시</button><p id="quiz-admin-status" class="admin-status"></p></div><div class="admin-section"><h3>사이트 공지 등록</h3><input id="announcement-title-input" placeholder="공지 제목"><textarea id="announcement-content-input" placeholder="공지 내용" rows="3"></textarea><button id="announcement-publish">공지 게시</button><p id="announcement-admin-status" class="admin-status"></p></div><div class="admin-actions"><button id="admin-recheck">권한 재확인</button><button class="secondary" id="admin-panel-close">닫기</button></div></div></div><header><div class="eyebrow">VISUAL MATHEMATICS LAB · 02</div><h1 id="page-title">함수 계산기</h1><p id="page-description" class="page-description">함수식을 입력하고 그래프를 자유롭게 탐색해.</p>
 <div class="inputbox"><label>f(x) =</label><math-field id="expr" aria-label="LaTeX 수식 입력" math-virtual-keyboard-policy="auto">x^2</math-field><button id="apply">수식 적용</button></div><div class="examples"><span class="hint">예시:</span><button data-ex="x^2">x^2</button><button data-ex="x^3-2*x">x^3-2x</button><button data-ex="sin(x)">sin(x)</button><button data-ex="x^2+3*x+1">x^2+3x+1</button><button data-ex="1/x">1/x</button></div><div id="error" class="error"></div></header>
 <div class="account-bar" id="account-bar" style="max-width:1200px;padding:8px 22px"><span id="account-label"></span><button id="logout">로그아웃</button><button id="home-return">홈</button></div><main><nav class="tabs"><button class="active" data-mode="diff">미분이 왜 이렇게 될까?</button><button data-mode="int">적분은 왜 이렇게 될까?</button><button data-mode="both">함수·도함수 대응</button></nav>
 <div class="layout"><section class="panel"><h2 id="graphTitle">접선의 기울기 변화</h2><div class="graph-wrap" id="graph-wrap"><div class="graph-toolbar"><button type="button" id="zoom-in">+</button><button type="button" id="zoom-out">−</button><button type="button" id="zoom-reset">⌂</button></div><div class="graph-readout" id="graph-readout">x: −10 ~ 10 · y: −10 ~ 10</div><svg id="plot" viewBox="0 0 720 560" role="img" aria-label="확대·축소 및 이동 가능한 함수 그래프"></svg></div><div class="controls"><label for="xval" id="xlabel">관찰 위치 x = 1.00</label><input id="xval" type="range" min="-3" max="3" step=".01" value="1"></div><div class="controls" id="ncontrols"><label for="nval">적분 구간 분할</label><input id="nval" type="range" min="4" max="80" step="1" value="20"><span id="nlabel" class="hint">20개</span></div><div class="metrics" id="metrics"></div></section>
@@ -373,9 +373,9 @@ $('#xval').addEventListener('input',draw);$('#nval').addEventListener('input',dr
 let authMode='signup';
 const authStoreKey='calc-lab-demo-account-v1';const sessionKey='calc-lab-browser-session-v1';let currentUser='',currentUserId='';
 const ADMIN_KEY='dh1dhw';let currentAuthUserId='';
-function adminGrantKey(){return 'calc-lab-admin-'+currentAuthUserId}
-function isAdmin(){return !!currentAuthUserId&&localStorage.getItem(adminGrantKey())==='granted'}
-function verifyAdminToken(){if(!currentUser||!currentAuthUserId){$('#admin-panel-status').textContent='먼저 로그인해 줘.';$('#admin-panel').classList.remove('open');showAuth('login');return false}if(isAdmin()){$('#admin-panel-status').textContent='관리자 권한이 확인됐어.';$('#admin-panel').classList.add('open');return true}$('#admin-panel-status').textContent='이 계정은 아직 관리자 권한이 없어.';$('#admin-panel').classList.remove('open');$('#admin-auth').classList.add('open');return false}
+const adminGrantKey=()=> 'calc-lab-admin-granted';
+function isAdmin(){return localStorage.getItem(adminGrantKey())==='granted'}
+function verifyAdminToken(){if(isAdmin()){$('#admin-panel-status').textContent='관리자 권한이 확인됐어.';$('#admin-panel').classList.add('open');return true}$('#admin-panel-status').textContent='관리자 키를 먼저 인증해 줘.';$('#admin-panel').classList.remove('open');$('#admin-auth').classList.add('open');return false}
 function getAccounts(){try{return JSON.parse(localStorage.getItem(authStoreKey)||'{}')}catch(_){return {}}}
 function saveAccounts(accounts){localStorage.setItem(authStoreKey,JSON.stringify(accounts||{}))}
 function showAuth(mode){authMode=mode;$('#auth-title').textContent=mode==='signup'?'회원가입':'로그인';$('#auth-description').textContent=mode==='signup'?'사용자 ID와 비밀번호로 계정을 만들어.':'사용자 ID와 비밀번호로 로그인해.';$('#auth-id').style.display='block';$('#auth-id').value='';$('#auth-submit').textContent=mode==='signup'?'가입하기':'로그인';$('#auth-switch').textContent=mode==='signup'?'로그인으로':'회원가입으로';$('#auth-status').textContent='';$('#auth-pass').value='';$('#auth').classList.add('open')}
@@ -491,7 +491,7 @@ $('#admin-open').addEventListener('click',()=>{if(!currentUser)showAuth('login')
 $('#admin-status-open').addEventListener('click',()=>verifyAdminToken());
 $('#admin-manage-open').addEventListener('click',()=>verifyAdminToken());
 $('#admin-close').addEventListener('click',()=>$('#admin-auth').classList.remove('open'));
-$('#admin-verify').addEventListener('click',()=>{const entered=$('#admin-key-input').value;if(!currentUser||!currentAuthUserId){$('#admin-auth-status').textContent='먼저 로그인해 줘.';return}if(entered!==ADMIN_KEY){$('#admin-auth-status').textContent='관리자 키가 올바르지 않아.';return}localStorage.setItem(adminGrantKey(),'granted');$('#admin-auth-status').textContent='관리자 인증 완료. 이 브라우저의 계정에 권한이 저장됐어.';$('#admin-key-input').value='';$('#admin-auth').classList.remove('open');$('#admin-panel-status').textContent='관리자 권한이 확인됐어.';$('#admin-panel').classList.add('open')});
+$('#admin-verify').addEventListener('click',()=>{const entered=$('#admin-key-input').value;if(entered!==ADMIN_KEY){$('#admin-auth-status').textContent='관리자 키가 올바르지 않아.';return}localStorage.setItem(adminGrantKey(),'granted');$('#admin-auth-status').textContent='관리자 인증 완료. 이 브라우저에 관리자 권한이 저장됐어.';$('#admin-key-input').value='';$('#admin-auth').classList.remove('open');$('#admin-panel-status').textContent='관리자 권한이 확인됐어.';$('#admin-panel').classList.add('open')});
 $('#admin-key-input').addEventListener('keydown',e=>{if(e.key==='Enter')$('#admin-verify').click()});
 $('#admin-panel-close').addEventListener('click',()=>$('#admin-panel').classList.remove('open'));
 // Reliable delegated handling for every homepage orb and menu button
@@ -503,7 +503,7 @@ document.addEventListener('click',function(e){
   if(orb.id==='admin-disc'){
    document.querySelectorAll('.hub-menu.open').forEach(el=>el.classList.remove('open'));
    document.querySelectorAll('.disc-menu-wrap.menu-active').forEach(el=>el.classList.remove('menu-active'));
-   if(!currentUser)showAuth('login');else $('#admin-auth').classList.add('open');
+   $('#admin-auth').classList.add('open');
    return;
   }
   const wrap=orb.closest('.disc-menu-wrap');
@@ -525,29 +525,36 @@ document.addEventListener('click',function(e){
   case 'open-signup': showAuth('signup'); break;
   case 'open-login': showAuth('login'); break;
   case 'quiz-open': enterQuiz(); break;
-  case 'admin-open': if(!currentUser)showAuth('login');else $('#admin-auth').classList.add('open'); break;
-  case 'admin-status-open': if(!currentUser)showAuth('login');else $('#admin-panel').classList.add('open'); break;
-  case 'admin-manage-open': if(!currentUser)showAuth('login');else $('#admin-panel').classList.add('open'); break;
+  case 'admin-open': $('#admin-auth').classList.add('open'); break;
+  case 'admin-status-open': verifyAdminToken(); break;
+  case 'admin-manage-open': verifyAdminToken(); break;
  }
 },true);
+let sharedContent={announcement:null,announcements:[],quizHistory:[]};
+function renderAnnouncementHistory(){
+ const host=$('#announcement-history-list');if(!host)return;host.replaceChildren();
+ if(!sharedContent.announcements.length){const p=document.createElement('p');p.className='history-empty';p.textContent='아직 등록된 공지가 없어.';host.append(p);return}
+ sharedContent.announcements.forEach(a=>{const card=document.createElement('article');card.className='history-entry';const h=document.createElement('h3');h.textContent=a.title||'공지';const p=document.createElement('p');p.className='history-answer';p.textContent=a.content||'';const meta=document.createElement('div');meta.className='history-meta';meta.textContent='작성자: '+(a.author_name||'관리자')+' · '+(a.created_at?new Date(a.created_at).toLocaleString('ko-KR'):'날짜 미상');card.append(h,p,meta);host.append(card)});
+}
 function loadAnnouncement(){
  const a=sharedContent.announcement,bar=$('#site-announcement');
  if(!a||(!a.title&&!a.content)){bar.classList.remove('show');return}
- $('#announcement-title').textContent=a.title||'공지';
- $('#announcement-content').textContent=a.content||'';
- bar.classList.add('show');
+ $('#announcement-title').textContent=a.title||'공지';$('#announcement-content').textContent=a.content||'';bar.classList.add('show');
 }
 function renderQuizHistory(){
- const host=$('#quiz-history-list');host.replaceChildren();
- const items=[...(sharedContent.quizHistory||[])].reverse();
+ const host=$('#quiz-history-list');host.replaceChildren();const items=sharedContent.quizHistory||[];
  if(!items.length){host.innerHTML='<p class="history-empty">아직 등록된 퀴즈가 없어.</p>';return}
- items.forEach(q=>{
-  const card=document.createElement('details');card.className='history-entry';
-  const summary=document.createElement('summary');summary.textContent=(q.date||'날짜 미상')+' · '+(q.question||'퀴즈');
-  const answer=document.createElement('p');answer.className='history-answer';answer.textContent='정답: '+(q.answer||'미등록')+'\\n해설: '+(q.explanation||'등록된 해설이 없어.');
-  const meta=document.createElement('div');meta.className='history-meta';meta.textContent='작성자: '+(q.author||'알 수 없음');
-  card.append(summary,answer,meta);host.append(card);
- });
+ items.forEach(q=>{const card=document.createElement('details');card.className='history-entry';const summary=document.createElement('summary');summary.textContent=(q.created_at?new Date(q.created_at).toLocaleDateString('ko-KR'):(q.date||'날짜 미상'))+' · '+(q.question||'퀴즈');const answer=document.createElement('p');answer.className='history-answer';answer.textContent='정답: '+(q.answer||'미등록')+'\\n해설: '+(q.explanation||'등록된 해설이 없어.');const meta=document.createElement('div');meta.className='history-meta';meta.textContent='작성자: '+(q.author_name||q.author||'관리자');card.append(summary,answer,meta);host.append(card)});
+}
+async function refreshSharedContent(){
+ if(!supabaseClient)return;
+ try{
+  const [ann,quiz]=await Promise.all([supabaseClient.from('site_announcements').select('*').order('created_at',{ascending:false}),supabaseClient.from('site_quizzes').select('*').order('created_at',{ascending:false})]);
+  if(ann.error)throw ann.error;if(quiz.error)throw quiz.error;
+  sharedContent.announcements=ann.data||[];sharedContent.announcement=sharedContent.announcements[0]||null;sharedContent.quizHistory=quiz.data||[];
+  loadAnnouncement();renderAnnouncementHistory();renderQuizHistory();
+  const q=sharedContent.quizHistory[0];$('#today-quiz-question').textContent=q?q.question:'아직 오늘의 퀴즈가 출제되지 않았어.';
+ }catch(error){console.error('공유 콘텐츠 불러오기 실패:',error)}
 }
 $('#site-announcement').addEventListener('click',()=>$('#announcement-history-modal').classList.add('open'));
 $('#site-announcement').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#announcement-history-modal').classList.add('open')}});
@@ -559,16 +566,28 @@ $('#quiz-history-toggle').addEventListener('click',()=>{
  if(open)renderQuizHistory();
 });
 $('#announcement-publish').addEventListener('click',async()=>{
- if(!currentUser||!isAdmin()){$('#announcement-admin-status').textContent='사이트 관리자 권한이 필요해.';return}
- const {data:{session}}=await supabaseClient.auth.getSession();
- if(!session){$('#announcement-admin-status').textContent='먼저 공유 게시 인증에서 Supabase 관리자 로그인을 해 줘.';return}
+ if(!isAdmin()){$('#announcement-admin-status').textContent='관리자 키 인증이 필요해.';return}
  const title=$('#announcement-title-input').value.trim(),content=$('#announcement-content-input').value.trim();
  if(!title&&!content){$('#announcement-admin-status').textContent='공지 제목이나 내용을 입력해 줘.';return}
- const {error}=await supabaseClient.from('site_announcements').insert({title:title||'공지',content});
+ const {error}=await supabaseClient.from('site_announcements').insert({title:title||'공지',content,author_name:'관리자'});
  if(error){$('#announcement-admin-status').textContent='게시 실패: '+error.message;return}
  $('#announcement-title-input').value='';$('#announcement-content-input').value='';
- $('#announcement-admin-status').textContent='공지가 모든 방문자에게 게시됐어.';
+ $('#announcement-admin-status').textContent='공지가 등록됐어. 모든 방문자에게 보이려면 Supabase 공개 정책이 필요해.';
  await refreshSharedContent();
+});
+$('#quiz-publish').addEventListener('click',async()=>{
+ if(!isAdmin()){$('#quiz-admin-status').textContent='관리자 키 인증이 필요해.';return}
+ const question=$('#quiz-question-input').value.trim(),answer=$('#quiz-answer-input').value.trim(),explanation=$('#quiz-explanation-input').value.trim();
+ if(!question||!answer){$('#quiz-admin-status').textContent='문제와 정답을 모두 입력해 줘.';return}
+ const {error}=await supabaseClient.from('site_quizzes').insert({question,answer,explanation,author_name:'관리자'});
+ if(error){$('#quiz-admin-status').textContent='게시 실패: '+error.message;return}
+ $('#quiz-question-input').value='';$('#quiz-answer-input').value='';$('#quiz-explanation-input').value='';
+ $('#quiz-admin-status').textContent='퀴즈가 모든 방문자에게 게시됐어.';await refreshSharedContent();
+});
+$('#today-quiz-submit').addEventListener('click',()=>{
+ const q=sharedContent.quizHistory?.[0];if(!q){$('#today-quiz-result').textContent='아직 출제된 퀴즈가 없어.';return}
+ const given=$('#today-quiz-answer-input').value.trim().replace(/\s+/g,'').toLowerCase(),expected=String(q.answer||'').trim().replace(/\s+/g,'').toLowerCase();
+ $('#today-quiz-result').textContent=(given===expected?'정답이야!':'아쉽지만 정답이 아니야.')+' 정답: '+q.answer+(q.explanation?' · 해설: '+q.explanation:'');
 });
 refreshSharedContent();
 setInterval(refreshSharedContent,60000);
