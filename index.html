@@ -303,7 +303,7 @@ let advancedKind='polar';
 const advancedDefaults={
  polar:{title:'극곡선 그래프',description:'극좌표 r=f(θ)를 그려. θ는 라디안이며, 장미곡선·카디오이드·나선 등을 입력할 수 있어.',fields:[['r(θ)','sin(3*theta)','r']],range:'theta'},
  vector2:{title:'2차원 벡터 함수',description:'F(t)=(x(t), y(t))의 자취를 그려. 각 성분을 t의 함수로 입력해.',fields:[['x(t)','cos(t)','x'],['y(t)','sin(t)','y']],range:'t'},
- vector3:{title:'3차원 벡터 함수',description:'F(t)=(x(t), y(t), z(t))의 공간곡선을 3차원 투영으로 나타내. 마우스/터치로 회전할 수 있어.',fields:[['x(t)','cos(t)','x'],['y(t)','sin(t)','y'],['z(t)','t/4','z']],range:'t'}
+ vector3:{title:'3차원 벡터 함수',description:'F(t)=(x(t), y(t), z(t))의 공간곡선을 3차원 투영으로 나타내.',fields:[['x(t)','cos(t)','x'],['y(t)','sin(t)','y'],['z(t)','t/4','z']],range:'t'}
 };
 function advancedCompile(expr,vars){
  const raw=nerdamer.convertFromLaTeX(String(expr)).toString();
