@@ -580,7 +580,7 @@ $('#announcement-publish').addEventListener('click',async()=>{
  if(!isAdmin()){$('#announcement-admin-status').textContent='관리자 키 인증이 필요해.';return}
  const title=$('#announcement-title-input').value.trim(),content=$('#announcement-content-input').value.trim();
  if(!title&&!content){$('#announcement-admin-status').textContent='공지 제목이나 내용을 입력해 줘.';return}
- const {error}=await supabaseClient.from('site_announcements').insert({title:title||'공지',content,author_name:'관리자'});
+ const {error}=await supabaseClient.from('site_announcements').insert({title:title||'공지',content,author_name:currentUserId||'관리자'});
  if(error){$('#announcement-admin-status').textContent='게시 실패: '+error.message;return}
  $('#announcement-title-input').value='';$('#announcement-content-input').value='';
  $('#announcement-admin-status').textContent='공지가 등록됐어. 모든 방문자에게 보이려면 Supabase 공개 정책이 필요해.';
