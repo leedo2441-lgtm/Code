@@ -372,6 +372,10 @@ $('#xval').addEventListener('input',draw);$('#nval').addEventListener('input',dr
 
 let authMode='signup';
 const authStoreKey='calc-lab-demo-account-v1';const sessionKey='calc-lab-browser-session-v1';let currentUser='',currentUserId='';
+const ADMIN_KEY='dh1dhw';let currentAuthUserId='';
+function adminGrantKey(){return 'calc-lab-admin-'+currentAuthUserId}
+function isAdmin(){return !!currentAuthUserId&&localStorage.getItem(adminGrantKey())==='granted'}
+function verifyAdminToken(){if(!currentUser||!currentAuthUserId){$('#admin-panel-status').textContent='먼저 로그인해 줘.';$('#admin-panel').classList.remove('open');showAuth('login');return false}if(isAdmin()){$('#admin-panel-status').textContent='관리자 권한이 확인됐어.';$('#admin-panel').classList.add('open');return true}$('#admin-panel-status').textContent='이 계정은 아직 관리자 권한이 없어.';$('#admin-panel').classList.remove('open');$('#admin-auth').classList.add('open');return false}
 function getAccounts(){try{return JSON.parse(localStorage.getItem(authStoreKey)||'{}')}catch(_){return {}}}
 function saveAccounts(accounts){localStorage.setItem(authStoreKey,JSON.stringify(accounts||{}))}
 function showAuth(mode){authMode=mode;$('#auth-title').textContent=mode==='signup'?'회원가입':'로그인';$('#auth-description').textContent=mode==='signup'?'사용자 ID와 비밀번호로 계정을 만들어.':'사용자 ID와 비밀번호로 로그인해.';$('#auth-id').style.display='block';$('#auth-id').value='';$('#auth-submit').textContent=mode==='signup'?'가입하기':'로그인';$('#auth-switch').textContent=mode==='signup'?'로그인으로':'회원가입으로';$('#auth-status').textContent='';$('#auth-pass').value='';$('#auth').classList.add('open')}
@@ -418,7 +422,7 @@ window.addEventListener('popstate',e=>{if(e.state&&e.state.calcLabQuiz)enterQuiz
 document.querySelectorAll('[data-dest]').forEach(b=>b.addEventListener('click',()=>enterTool(b.dataset.dest)));
 function updateAccount(){const logged=!!currentUser;$('#account-label').textContent=logged?(currentUserId||currentUser)+' 로그인됨':'';$('#account-bar').style.display=logged?'flex':'none';$('#account-disc').style.display=logged?'none':'flex'}
 $('#home-return').addEventListener('click',()=>{if(history.state&&history.state.calcLabTool){history.back()}else{showHome()}});
-$('#logout').addEventListener('click',async()=>{localStorage.removeItem(sessionKey);currentUser='';await supabaseClient.auth.signOut();updateAccount();$('#intro').classList.remove('hide')});
+$('#logout').addEventListener('click',async()=>{localStorage.removeItem(sessionKey);currentUser='';currentUserId='';currentAuthUserId='';await supabaseClient.auth.signOut();updateAccount();$('#intro').classList.remove('hide')});
 updateAccount();document.querySelector('main').style.display='none';$('header').style.display='none';$('#threeD').style.setProperty('display','none','important');document.body.dataset.page='home';$('#intro').classList.remove('hide');
 $('#auth-close').addEventListener('click',()=>$('#auth').classList.remove('open'));
 $('#auth-switch').addEventListener('click',()=>showAuth(authMode==='signup'?'login':'signup'));
@@ -435,7 +439,7 @@ $('#auth-submit').addEventListener('click',async()=>{
    if(authMode==='signup'){
     const {data,error}=await supabaseClient.auth.signUp({email,password:pass,options:{data:{username:userId}}});
     if(error)throw error;
-    if(data.session){currentUser=data.user.email;currentUserId=data.user.user_metadata?.username||userId;updateAccount();$('#auth').classList.remove('open');$('#intro').classList.remove('hide');}
+    if(data.session){currentUser=data.user.email;currentUserId=data.user.user_metadata?.username||userId;currentAuthUserId=data.user.id;updateAccount();$('#auth').classList.remove('open');$('#intro').classList.remove('hide');}
     else{$('#auth-status').textContent='가입 요청은 접수됐지만 이메일 확인이 아직 켜져 있어. Supabase에서 Confirm email을 꺼야 이메일 없이 사용할 수 있어.';}
    }else{
     const {data,error}=await supabaseClient.auth.signInWithPassword({email,password:pass});
@@ -456,9 +460,11 @@ function enterQuiz(fromHistory=false){
 $('#quiz-open').addEventListener('click',()=>enterQuiz());
 $('#quiz-home-return').addEventListener('click',()=>{if(history.state&&history.state.calcLabQuiz)history.back();else showHome()});
 $('#admin-open').addEventListener('click',()=>{if(!currentUser)showAuth('login');else $('#admin-auth').classList.add('open')});
-$('#admin-status-open').addEventListener('click',()=>$('#admin-panel').classList.add('open'));
-$('#admin-manage-open').addEventListener('click',()=>{if(!currentUser)showAuth('login');else $('#admin-panel').classList.add('open')});
+$('#admin-status-open').addEventListener('click',()=>verifyAdminToken());
+$('#admin-manage-open').addEventListener('click',()=>verifyAdminToken());
 $('#admin-close').addEventListener('click',()=>$('#admin-auth').classList.remove('open'));
+$('#admin-verify').addEventListener('click',()=>{const entered=$('#admin-key-input').value;if(!currentUser||!currentAuthUserId){$('#admin-auth-status').textContent='먼저 로그인해 줘.';return}if(entered!==ADMIN_KEY){$('#admin-auth-status').textContent='관리자 키가 올바르지 않아.';return}localStorage.setItem(adminGrantKey(),'granted');$('#admin-auth-status').textContent='관리자 인증 완료. 이 브라우저의 계정에 권한이 저장됐어.';$('#admin-key-input').value='';$('#admin-auth').classList.remove('open');$('#admin-panel-status').textContent='관리자 권한이 확인됐어.';$('#admin-panel').classList.add('open')});
+$('#admin-key-input').addEventListener('keydown',e=>{if(e.key==='Enter')$('#admin-verify').click()});
 $('#admin-panel-close').addEventListener('click',()=>$('#admin-panel').classList.remove('open'));
 // Reliable delegated handling for every homepage orb and menu button
 document.addEventListener('click',function(e){
