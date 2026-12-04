@@ -425,7 +425,21 @@ $('#auth-submit').addEventListener('click',async()=>{
   }catch(error){$('#auth-status').textContent='인증 실패: '+error.message;}
   finally{$('#auth-submit').disabled=false;}
  });
+
+// Homepage orb menus and their destinations
+function enterQuiz(fromHistory=false){
+ $('#intro').classList.add('hide');
+ $('#quizPage').classList.add('open');
+ if(!fromHistory)history.pushState({calcLabQuiz:true},'','#quiz');
+ window.scrollTo(0,0);
 }
+$('#quiz-open').addEventListener('click',()=>enterQuiz());
+$('#quiz-home-return').addEventListener('click',()=>{if(history.state&&history.state.calcLabQuiz)history.back();else showHome()});
+$('#admin-open').addEventListener('click',()=>{if(!currentUser)showAuth('login');else $('#admin-auth').classList.add('open')});
+$('#admin-status-open').addEventListener('click',()=>$('#admin-panel').classList.add('open'));
+$('#admin-manage-open').addEventListener('click',()=>{if(!currentUser)showAuth('login');else $('#admin-panel').classList.add('open')});
+$('#admin-close').addEventListener('click',()=>$('#admin-auth').classList.remove('open'));
+$('#admin-panel-close').addEventListener('click',()=>$('#admin-panel').classList.remove('open'));
 function loadAnnouncement(){
  const a=sharedContent.announcement,bar=$('#site-announcement');
  if(!a||(!a.title&&!a.content)){bar.classList.remove('show');return}
