@@ -646,6 +646,12 @@ async function submitQuizRequest(){
  }catch(error){status.textContent='요청 실패: '+(error.message||'서버 오류')+' · Supabase 설정 SQL을 적용했는지 확인해 줘.'}
  finally{button.disabled=false}
 }
+function nextKstPublishISO(time='00:00'){
+ const parts=String(time||'00:00').split(':').map(Number),hour=parts[0]||0,minute=parts[1]||0;
+ const now=new Date(),kstNow=new Date(now.getTime()+9*60*60*1000);
+ const next=new Date(Date.UTC(kstNow.getUTCFullYear(),kstNow.getUTCMonth(),kstNow.getUTCDate()+1,hour,minute,0)-9*60*60*1000);
+ return next.toISOString();
+}
 function nextKstMidnightISO(){
  const now=new Date(),kstNow=new Date(now.getTime()+9*60*60*1000);
  const next=new Date(Date.UTC(kstNow.getUTCFullYear(),kstNow.getUTCMonth(),kstNow.getUTCDate()+1,0,0,0)-9*60*60*1000);
@@ -665,10 +671,12 @@ async function loadQuizRequests(){
   const answer=document.createElement('p');answer.textContent='정답: '+(req.answer||'');
   const explanation=document.createElement('p');explanation.textContent='해설: '+(req.explanation||'없음');
   const meta=document.createElement('p');meta.className='request-meta';meta.textContent='출제자: '+(req.author_name||'사용자')+' · '+(req.created_at?new Date(req.created_at).toLocaleString('ko-KR'):'날짜 미상');
+  const scheduleLabel=document.createElement('label');scheduleLabel.textContent='공개 시간 (내일, 한국 시간)';
+  const schedule=document.createElement('input');schedule.type='time';schedule.value='00:00';schedule.setAttribute('aria-label','퀴즈 공개 시간');
   const actions=document.createElement('div');actions.className='request-actions';
-  const approve=document.createElement('button');approve.textContent='승인 · 다음 00:00 공개';approve.addEventListener('click',()=>reviewQuizRequest(req,'approved',card));
+  const approve=document.createElement('button');approve.textContent='승인 · 선택 시간 공개';approve.addEventListener('click',()=>reviewQuizRequest(req,'approved',card,schedule.value));
   const reject=document.createElement('button');reject.className='reject';reject.textContent='거절';reject.addEventListener('click',()=>reviewQuizRequest(req,'rejected',card));
-  actions.append(approve,reject);card.append(title,answer,explanation,meta,actions);host.append(card);
+  actions.append(approve,reject);card.append(title,answer,explanation,meta,scheduleLabel,schedule,actions);host.append(card);
  });
 }
 async function loadRejectedProblems(){
@@ -725,12 +733,12 @@ async function loadRejectedProblems(){
   });
  }catch(error){host.textContent='기타 문제를 불러오지 못했어: '+(error.message||'서버 오류')+' · Supabase 기타 문제 SQL을 적용해야 해.'}
 }
-async function reviewQuizRequest(req,decision,card){
+async function reviewQuizRequest(req,decision,card,publishTime='00:00'){
  if(!isAdmin())return;
  const buttons=card.querySelectorAll('button');buttons.forEach(b=>b.disabled=true);
  try{
   if(decision==='approved'){
-   const publishAt=nextKstMidnightISO();
+   const publishAt=nextKstPublishISO(publishTime);
    const {error:insertError}=await supabaseClient.from('site_quizzes').insert({question:req.question,answer:req.answer,explanation:req.explanation||'',author_name:req.author_name||'사용자',publish_at:publishAt});
    if(insertError)throw insertError;
   }
@@ -738,7 +746,7 @@ async function reviewQuizRequest(req,decision,card){
   if(updateError)throw updateError;
   card.remove();
   if(!$('#quiz-requests-list').children.length)$('#quiz-requests-list').textContent='대기 중인 출제 요청이 없어.';
-  if(decision==='approved')$('#quiz-admin-status').textContent='승인 완료. '+new Date(nextKstMidnightISO()).toLocaleString('ko-KR')+'부터 공개돼.';
+  if(decision==='approved')$('#quiz-admin-status').textContent='승인 완료. '+new Date(nextKstPublishISO(publishTime)).toLocaleString('ko-KR')+'부터 공개돼.';
   if(decision==='rejected'){await loadRejectedProblems();$('#quiz-admin-status').textContent='거절된 문제를 기타 문제 게시판에 공개했어.';}
  }catch(error){buttons.forEach(b=>b.disabled=false);alert('처리 실패: '+(error.message||'서버 오류'))}
 }
