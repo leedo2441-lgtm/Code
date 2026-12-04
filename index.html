@@ -421,7 +421,7 @@ $('#auth-submit').addEventListener('click',async()=>{
     const {data,error}=await supabaseClient.auth.signUp({email,password:pass,options:{data:{username:userId},emailRedirectTo:window.location.origin+window.location.pathname}});
     if(error)throw error;
     if(data.session){currentUser=data.user.email;currentUserId=data.user.user_metadata?.username||userId;const accounts=getAccounts();accounts[currentUser]=accounts[currentUser]||{admin:false};saveAccounts(accounts);updateAccount();$('#auth').classList.remove('open');$('#intro').classList.remove('hide');}
-    else{$('#auth-status').textContent='가입 요청 완료! 인증 메일의 링크를 눌러 인증한 뒤 로그인해 줘.';authMode='login';$('#auth-title').textContent='로그인';$('#auth-description').textContent='가입한 이메일과 비밀번호로 로그인해.';$('#auth-submit').textContent='로그인';$('#auth-switch').textContent='회원가입으로';}
+    else{$('#auth-status').textContent='가입 요청 완료! 인증 메일의 링크를 눌러 인증한 뒤 로그인해 줘.';authMode='login';$('#auth-id').style.display='none';$('#auth-title').textContent='로그인';$('#auth-description').textContent='가입한 이메일과 비밀번호로 로그인해.';$('#auth-submit').textContent='로그인';$('#auth-switch').textContent='회원가입으로';}
    }else{
     const {data,error}=await supabaseClient.auth.signInWithPassword({email,password:pass});
     if(error)throw error;
