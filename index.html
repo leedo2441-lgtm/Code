@@ -245,15 +245,32 @@ button{font-family:system-ui,"Noto Sans KR",sans-serif}
 #quiz-home-return{background:#fffdf7!important;color:#365448!important;border-color:#d8d3c7!important}
 footer{color:#77786f!important}
 @media(max-width:600px){.intro-inner{padding:24px 12px 20px;border-radius:20px}.intro-inner>h1{font-size:42px}.disc-pair{gap:12px}#developer-room-link{margin-top:9px}}
+
+/* Advanced graph tools */
+#developer-room-link{position:fixed!important;top:12px;left:50%;transform:translateX(-50%);z-index:1202!important;margin:0!important;white-space:nowrap}
+#developer-room-link:hover{transform:translateX(-50%) translateY(-2px)}
+#graph-tool-shortcuts{position:fixed;z-index:1002;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:7px;justify-content:center;flex-wrap:wrap;width:min(760px,calc(100% - 24px));padding:9px;background:#fffdf0eF;border:1px solid #d8d2c3;border-radius:16px;box-shadow:0 8px 28px #303b3020}
+#graph-tool-shortcuts button{border:1px solid #cbd6ca;border-radius:999px;background:#365448;color:white;padding:9px 13px;font-size:12px;cursor:pointer}
+#advancedGraphPage{display:none;min-height:100vh;padding:24px 14px 60px;background:#f3f1e9;color:#26312c}
+.advanced-shell{width:min(1050px,100%);margin:auto}.advanced-shell h1{font:600 clamp(27px,5vw,40px) Georgia,serif;color:#263b33;margin:12px 0}
+.advanced-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.advanced-toolbar button,.advanced-actions button{border:1px solid #b9c7b9;border-radius:8px;background:#365448;color:white;padding:9px 13px;cursor:pointer}
+.advanced-card{background:#fffdf7;border:1px solid #ded9ca;border-radius:14px;padding:15px;margin:12px 0;box-shadow:0 6px 20px #343b300c}
+.advanced-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:9px}
+.advanced-fields label{display:block;font-size:12px;color:#66736a}.advanced-fields input{display:block;width:100%;margin-top:4px;padding:11px;border:1px solid #d8d3c7;border-radius:8px;background:white;color:#26312c;font:15px ui-monospace,monospace}
+#advanced-plot{display:block;width:100%;height:auto;max-height:70vh;background:#fff;border:1px solid #e0ddd3;border-radius:10px;touch-action:pan-y}
+.advanced-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.advanced-note{font-size:13px;color:#68756b;line-height:1.7}.advanced-error{min-height:22px;color:#a13d32;font-size:13px}
+#advanced-home{background:#fff!important;color:#365448!important}
+@media(max-width:600px){#graph-tool-shortcuts{bottom:8px;gap:5px;padding:7px}#graph-tool-shortcuts button{padding:8px 10px;font-size:11px}#advancedGraphPage{padding:15px 10px 75px}}
+body[data-page="polar"],body[data-page="vector2"],body[data-page="vector3"] #advancedGraphPage{display:block}
 </style></head><body>
 <div id="site-announcement" role="button" tabindex="0" aria-label="공지 및 역대 공지 보기"><strong>📢 <span id="announcement-title"></span></strong><span id="announcement-content"></span><small style="display:block;margin-top:4px;font-size:11px;opacity:.7">눌러서 역대 공지 보기</small><button id="announcement-collapse" type="button" aria-label="공지 접기">접기 −</button></div><button id="announcement-expand" type="button" aria-label="공지 다시 펼치기">📢 공지 보기</button><a id="developer-room-link" href="https://open.kakao.com/o/pOfygHYi" target="_blank" rel="noopener noreferrer">개발자방으로 가기 ↗</a><div id="announcement-history-modal" aria-modal="true" role="dialog"><div class="history-shell"><button class="history-close" id="announcement-history-close" type="button">닫기 ✕</button><h2>📢 역대 공지</h2><div id="announcement-history-list"></div></div></div>
-<div id="intro"><div class="intro-inner"><div class="intro-kicker">MATHEMATICS EXPLORATION LAB</div><h1>수학탐구실</h1><p class="intro-sub">중앙의 수학 원판을 눌러 원하는 도구를 선택해.</p><div class="formula-rain" aria-hidden="true"><span style="--x:8%;--y:12%;--delay:0s">limₕ→₀</span><span style="--x:65%;--y:20%;--delay:.7s">∫ₐᵇ f(x)dx</span><span style="--x:28%;--y:62%;--delay:1.4s">d/dx xⁿ</span><span style="--x:76%;--y:65%;--delay:2.1s">∇f(x,y,z)</span></div><div class="disc-pair"><div class="disc-menu-wrap"><button class="math-disc" id="math-disc" aria-label="수학 메뉴 열기"><span>d/dx</span><i>∫</i></button><div class="hub-menu" id="hub-menu" aria-label="계산 도구 메뉴"><button class="menu-up" data-dest="calculator">함수 계산기</button><button class="menu-up-right" data-dest="epsilon">엡실론-델타 논법</button><button class="menu-right" data-dest="integral">적분 원리</button><button class="menu-down-right" data-dest="history">미적분이란?</button><button class="menu-down" data-dest="3d">삼차원 함수 계산기</button><button class="menu-left" data-dest="derivative">미분 원리</button></div></div><div class="disc-menu-wrap quiz-disc-wrap"><button class="math-disc quiz-disc" id="quiz-disc" aria-label="퀴즈 메뉴 열기"><span>QUIZ</span><i>?</i></button><div class="hub-menu quiz-hub-menu" id="quiz-hub-menu" aria-label="퀴즈 메뉴"><button class="menu-up" id="quiz-open">오늘의 퀴즈</button></div></div><div class="disc-menu-wrap admin-disc-wrap"><button class="math-disc admin-disc" id="admin-disc" aria-label="관리자 메뉴 열기"><span>ADMIN</span><i>⌘</i></button><div class="hub-menu admin-hub-menu" id="admin-hub-menu" aria-label="관리자 메뉴"><button class="menu-up" id="admin-open">관리자 로그인</button><button class="menu-down" id="admin-status-open">권한 상태</button><button class="menu-left" id="admin-manage-open">관리자 설정</button></div></div><div class="disc-menu-wrap account-disc-wrap"><button class="math-disc account-disc" id="account-disc" aria-label="계정 메뉴 열기"><span>ACCOUNT</span><i>◎</i></button><div class="hub-menu account-hub-menu" id="account-hub-menu" aria-label="계정 메뉴"><button class="menu-up" id="open-signup">회원가입</button><button class="menu-down" id="open-login">로그인</button></div></div></div></div></div><section id="quizPage"><div class="quiz-page-shell"><button id="quiz-home-return" type="button">← 홈으로</button><div class="quiz-page-heading"><div class="quiz-kicker">DAILY CHALLENGE</div><h1>오늘의 퀴즈</h1><p>오늘 출제된 수학 문제를 풀어 봐.</p></div><section id="today-quiz" class="today-quiz quiz-panel open"><p id="today-quiz-question">아직 오늘의 퀴즈가 출제되지 않았어.</p><input id="today-quiz-answer-input" type="text" placeholder="정답을 입력해 줘" autocomplete="off"><button id="today-quiz-submit" type="button">정답 제출</button><p id="today-quiz-result" class="quiz-result" aria-live="polite"></p></section><button id="quiz-history-toggle" class="history-toggle" type="button">역대 퀴즈 보기</button><section id="quiz-history-section" class="history-shell" style="display:none;margin-top:18px"><h2>📚 역대 퀴즈</h2><div id="quiz-history-list"></div></section></div></section></div></div>
+<div id="graph-tool-shortcuts"><button data-advanced="polar">극곡선</button><button data-advanced="vector2">2D 벡터 함수</button><button data-advanced="vector3">3D 벡터 함수</button></div><div id="intro"><div class="intro-inner"><div class="intro-kicker">MATHEMATICS EXPLORATION LAB</div><h1>수학탐구실</h1><p class="intro-sub">중앙의 수학 원판을 눌러 원하는 도구를 선택해.</p><div class="formula-rain" aria-hidden="true"><span style="--x:8%;--y:12%;--delay:0s">limₕ→₀</span><span style="--x:65%;--y:20%;--delay:.7s">∫ₐᵇ f(x)dx</span><span style="--x:28%;--y:62%;--delay:1.4s">d/dx xⁿ</span><span style="--x:76%;--y:65%;--delay:2.1s">∇f(x,y,z)</span></div><div class="disc-pair"><div class="disc-menu-wrap"><button class="math-disc" id="math-disc" aria-label="수학 메뉴 열기"><span>d/dx</span><i>∫</i></button><div class="hub-menu" id="hub-menu" aria-label="계산 도구 메뉴"><button class="menu-up" data-dest="calculator">함수 계산기</button><button class="menu-up-right" data-dest="epsilon">엡실론-델타 논법</button><button class="menu-right" data-dest="integral">적분 원리</button><button class="menu-down-right" data-dest="history">미적분이란?</button><button class="menu-down" data-dest="3d">삼차원 함수 계산기</button><button class="menu-left" data-dest="derivative">미분 원리</button></div></div><div class="disc-menu-wrap quiz-disc-wrap"><button class="math-disc quiz-disc" id="quiz-disc" aria-label="퀴즈 메뉴 열기"><span>QUIZ</span><i>?</i></button><div class="hub-menu quiz-hub-menu" id="quiz-hub-menu" aria-label="퀴즈 메뉴"><button class="menu-up" id="quiz-open">오늘의 퀴즈</button></div></div><div class="disc-menu-wrap admin-disc-wrap"><button class="math-disc admin-disc" id="admin-disc" aria-label="관리자 메뉴 열기"><span>ADMIN</span><i>⌘</i></button><div class="hub-menu admin-hub-menu" id="admin-hub-menu" aria-label="관리자 메뉴"><button class="menu-up" id="admin-open">관리자 로그인</button><button class="menu-down" id="admin-status-open">권한 상태</button><button class="menu-left" id="admin-manage-open">관리자 설정</button></div></div><div class="disc-menu-wrap account-disc-wrap"><button class="math-disc account-disc" id="account-disc" aria-label="계정 메뉴 열기"><span>ACCOUNT</span><i>◎</i></button><div class="hub-menu account-hub-menu" id="account-hub-menu" aria-label="계정 메뉴"><button class="menu-up" id="open-signup">회원가입</button><button class="menu-down" id="open-login">로그인</button></div></div></div></div></div><section id="quizPage"><div class="quiz-page-shell"><button id="quiz-home-return" type="button">← 홈으로</button><div class="quiz-page-heading"><div class="quiz-kicker">DAILY CHALLENGE</div><h1>오늘의 퀴즈</h1><p>오늘 출제된 수학 문제를 풀어 봐.</p></div><section id="today-quiz" class="today-quiz quiz-panel open"><p id="today-quiz-question">아직 오늘의 퀴즈가 출제되지 않았어.</p><input id="today-quiz-answer-input" type="text" placeholder="정답을 입력해 줘" autocomplete="off"><button id="today-quiz-submit" type="button">정답 제출</button><p id="today-quiz-result" class="quiz-result" aria-live="polite"></p></section><button id="quiz-history-toggle" class="history-toggle" type="button">역대 퀴즈 보기</button><section id="quiz-history-section" class="history-shell" style="display:none;margin-top:18px"><h2>📚 역대 퀴즈</h2><div id="quiz-history-list"></div></section></div></section></div></div>
 <div id="auth" role="dialog" aria-modal="true" aria-labelledby="auth-title"><div class="auth-card"><button id="auth-close" type="button" style="float:right;background:transparent;border:0;color:#9eacc2;font-size:20px">✕</button><h2 id="auth-title">회원가입</h2><p id="auth-description">사용자 ID와 비밀번호로 계정을 만들어.</p><input id="auth-id" type="text" placeholder="사용자 ID (영문·숫자·_·-)" autocomplete="username" maxlength="20"><input id="auth-pass" type="password" minlength="8" placeholder="비밀번호 (8자 이상)" autocomplete="current-password"><div class="auth-status" id="auth-status" aria-live="polite"></div><div class="auth-actions"><button id="auth-submit" type="button">가입하기</button><button class="secondary" id="auth-switch" type="button">로그인으로</button></div><p class="auth-note">이메일 주소 없이 사용자 ID로 가입하고 로그인해.</p></div></div>
 <div id="admin-auth" class="admin-overlay" role="dialog" aria-modal="true" aria-labelledby="admin-title"><div class="admin-card"><h2 id="admin-title">관리자 인증</h2><p>로그인한 계정에서 관리자 키를 한 번 인증하면 해당 계정에 관리자 권한이 영구 저장돼.</p><input id="admin-key-input" type="password" placeholder="고정 관리자 키" autocomplete="off"><div class="admin-status" id="admin-auth-status"></div><div class="admin-actions"><button id="admin-verify">관리자 인증</button><button class="secondary" id="admin-close">닫기</button></div><p>회원가입 또는 로그인을 먼저 해야 인증할 수 있어. 권한은 이 브라우저의 계정에 저장돼.</p></div></div><div id="admin-panel" class="admin-overlay" role="dialog" aria-modal="true" aria-labelledby="admin-panel-title"><div class="admin-card admin-wide"><h2 id="admin-panel-title">관리자 센터</h2><p id="admin-panel-status">계정의 관리자 권한을 확인하는 중이야.</p><div class="admin-section"><h3>관리자 키 변경</h3><input id="admin-current-key" type="password" placeholder="현재 관리자 키"><input id="admin-new-key" type="password" placeholder="새 관리자 키"><input id="admin-new-key-confirm" type="password" placeholder="새 관리자 키 확인"><button id="admin-key-change">관리자 키 변경</button><p id="admin-key-status" class="admin-status"></p></div><div class="admin-section"><h3>오늘의 퀴즈 출제</h3><input id="quiz-question-input" placeholder="문제 내용"><input id="quiz-answer-input" placeholder="정답"><textarea id="quiz-explanation-input" placeholder="해설 (선택)" rows="3"></textarea><button id="quiz-publish">오늘의 퀴즈 게시</button><p id="quiz-admin-status" class="admin-status"></p></div><div class="admin-section"><h3>사이트 공지 등록</h3><input id="announcement-title-input" placeholder="공지 제목"><textarea id="announcement-content-input" placeholder="공지 내용" rows="3"></textarea><button id="announcement-publish">공지 게시</button><p id="announcement-admin-status" class="admin-status"></p></div><div class="admin-actions"><button id="admin-recheck">권한 재확인</button><button class="secondary" id="admin-panel-close">닫기</button></div></div></div><header><div class="eyebrow">MATHEMATICS EXPLORATION LAB · 02</div><h1 id="page-title">함수 계산기</h1><p id="page-description" class="page-description">함수식을 입력하고 그래프를 자유롭게 탐색해.</p>
 <div class="inputbox"><label>f(x) =</label><math-field id="expr" aria-label="LaTeX 수식 입력" math-virtual-keyboard-policy="auto">x^2</math-field><button id="apply">수식 적용</button></div><div class="examples"><span class="hint">예시:</span><button data-ex="x^2">x^2</button><button data-ex="x^3-2*x">x^3-2x</button><button data-ex="sin(x)">sin(x)</button><button data-ex="x^2+3*x+1">x^2+3x+1</button><button data-ex="1/x">1/x</button></div><div id="error" class="error"></div></header>
 <div class="account-bar" id="account-bar" style="max-width:1200px;padding:8px 22px"><span id="account-label"></span><button id="logout">로그아웃</button><button id="home-return">홈</button></div><main><nav class="tabs"><button class="active" data-mode="diff">미분이 왜 이렇게 될까?</button><button data-mode="int">적분은 왜 이렇게 될까?</button><button data-mode="both">함수·도함수 대응</button></nav>
 <div class="layout"><section class="panel"><h2 id="graphTitle">접선의 기울기 변화</h2><div class="graph-wrap" id="graph-wrap"><div class="graph-toolbar"><button type="button" id="zoom-in">+</button><button type="button" id="zoom-out">−</button><button type="button" id="zoom-reset">⌂</button></div><div class="graph-readout" id="graph-readout">x: −10 ~ 10 · y: −10 ~ 10</div><svg id="plot" viewBox="0 0 720 560" role="img" aria-label="확대·축소 및 이동 가능한 함수 그래프"></svg></div><div class="controls"><label for="xval" id="xlabel">관찰 위치 x = 1.00</label><input id="xval" type="range" min="-3" max="3" step=".01" value="1"></div><div class="controls" id="ncontrols"><label for="nval">적분 구간 분할</label><input id="nval" type="range" min="4" max="80" step="1" value="20"><span id="nlabel" class="hint">20개</span></div><div class="metrics" id="metrics"></div></section>
-<aside class="panel"><h2 id="sideTitle">미분의 원리</h2><div id="explain" class="explain"></div><div id="steps"></div></aside></div></main><section id="threeD"><div class="panel"><h2>삼차원 함수 계산기</h2><p class="hint">z = f(x,y) 형태의 함수를 입력해 표면 그래프를 확인해 봐. 예: x^2+y^2, sin(x)*cos(y), x*y</p><div class="three-controls"><math-field id="expr3d" aria-label="삼차원 함수 LaTeX 수식 입력" math-virtual-keyboard-policy="auto">x^2+y^2</math-field><button id="apply3d">그래프 그리기</button></div><div class="graph-wrap" id="surface-wrap"><div class="graph-toolbar"><button type="button" id="surface-zoom-in">+</button><button type="button" id="surface-zoom-out">−</button><button type="button" id="surface-reset">⌂</button></div><div class="orbit-pad" aria-label="3차원 그래프 회전"><button data-orbit="up" aria-label="위로 회전">↑</button><div><button data-orbit="left" aria-label="왼쪽으로 회전">←</button><button data-orbit="top" aria-label="위에서 보기">◎</button><button data-orbit="down" aria-label="아래로 회전">↓</button><button data-orbit="right" aria-label="오른쪽으로 회전">→</button></div></div><canvas id="surface3d" width="900" height="560" aria-label="삼차원 함수 표면 그래프"></canvas></div><div class="three-controls"><label class="hint">표시 범위 <input id="range3d" type="range" min="2" max="8" step="1" value="4"></label><span class="hint" id="range3d-label">±4</span></div><div class="hint" id="error3d"></div></div></section><section id="articlePage" style="display:none"><div class="article-shell"><h1 id="article-title"></h1><p class="article-lead" id="article-lead"></p><div id="article-content"></div></div></section><footer>수식 계산은 Nerdamer 기반이야. 그래프와 넓이는 개념을 보여주기 위한 수치 근사이며, 적분상수 C는 별도로 표시해.</footer>
+<aside class="panel"><h2 id="sideTitle">미분의 원리</h2><div id="explain" class="explain"></div><div id="steps"></div></aside></div></main><section id="threeD"><div class="panel"><h2>삼차원 함수 계산기</h2><p class="hint">z = f(x,y) 형태의 함수를 입력해 표면 그래프를 확인해 봐. 예: x^2+y^2, sin(x)*cos(y), x*y</p><div class="three-controls"><math-field id="expr3d" aria-label="삼차원 함수 LaTeX 수식 입력" math-virtual-keyboard-policy="auto">x^2+y^2</math-field><button id="apply3d">그래프 그리기</button></div><div class="graph-wrap" id="surface-wrap"><div class="graph-toolbar"><button type="button" id="surface-zoom-in">+</button><button type="button" id="surface-zoom-out">−</button><button type="button" id="surface-reset">⌂</button></div><div class="orbit-pad" aria-label="3차원 그래프 회전"><button data-orbit="up" aria-label="위로 회전">↑</button><div><button data-orbit="left" aria-label="왼쪽으로 회전">←</button><button data-orbit="top" aria-label="위에서 보기">◎</button><button data-orbit="down" aria-label="아래로 회전">↓</button><button data-orbit="right" aria-label="오른쪽으로 회전">→</button></div></div><canvas id="surface3d" width="900" height="560" aria-label="삼차원 함수 표면 그래프"></canvas></div><div class="three-controls"><label class="hint">표시 범위 <input id="range3d" type="range" min="2" max="8" step="1" value="4"></label><span class="hint" id="range3d-label">±4</span></div><div class="hint" id="error3d"></div></div></section><section id="advancedGraphPage"><div class="advanced-shell"><button id="advanced-home" type="button" class="advanced-toolbar">← 홈으로</button><h1 id="advanced-title">극좌표 그래프</h1><p class="advanced-note" id="advanced-description">r=f(θ) 형태의 극곡선을 그려 봐.</p><div class="advanced-card"><div class="advanced-fields" id="advanced-fields"></div><div class="advanced-actions"><button id="advanced-draw" type="button">그래프 그리기</button><button id="advanced-reset" type="button">기본값</button></div><p class="advanced-error" id="advanced-error"></p></div><div class="advanced-card"><canvas id="advanced-plot" width="1000" height="650" aria-label="수학 그래프"></canvas><p class="advanced-note" id="advanced-readout">입력한 매개변수 함수의 그래프야.</p></div></div></section><section id="articlePage" style="display:none"><div class="article-shell"><h1 id="article-title"></h1><p class="article-lead" id="article-lead"></p><div id="article-content"></div></div></section><footer>수식 계산은 Nerdamer 기반이야. 그래프와 넓이는 개념을 보여주기 위한 수치 근사이며, 적분상수 C는 별도로 표시해.</footer>
 <script>
 const $=s=>document.querySelector(s);
 const SUPABASE_URL='https://migkotdfarzemlljxhhf.supabase.co';
@@ -279,6 +296,66 @@ graphSection.querySelector('#graph-wrap').after(expressionShelf);
 const compare=document.createElement('section');compare.id='derivative-compare';
 compare.innerHTML='<div class="compare-heading">증가·감소 부호표 <span>하나의 x축에서 f′ 부호와 f의 움직임을 연결</span></div><svg id="derivative-plot" viewBox="0 0 720 260" role="img" aria-label="도함수 그래프"></svg><div class="correspondence" id="correspondence-cards"></div><div class="monotonic-list" id="monotonic-list"></div>';
 expressionShelf.after(compare);
+
+
+/* Polar and vector-valued function graphing */
+let advancedKind='polar';
+const advancedDefaults={
+ polar:{title:'극곡선 그래프',description:'극좌표 r=f(θ)를 그려. θ는 라디안이며, 장미곡선·카디오이드·나선 등을 입력할 수 있어.',fields:[['r(θ)','sin(3*theta)','r']],range:'theta'},
+ vector2:{title:'2차원 벡터 함수',description:'F(t)=(x(t), y(t))의 자취를 그려. 각 성분을 t의 함수로 입력해.',fields:[['x(t)','cos(t)','x'],['y(t)','sin(t)','y']],range:'t'},
+ vector3:{title:'3차원 벡터 함수',description:'F(t)=(x(t), y(t), z(t))의 공간곡선을 3차원 투영으로 나타내. 마우스/터치로 회전할 수 있어.',fields:[['x(t)','cos(t)','x'],['y(t)','sin(t)','y'],['z(t)','t/4','z']],range:'t'}
+};
+function advancedCompile(expr,vars){
+ const raw=nerdamer.convertFromLaTeX(String(expr)).toString();
+ return nerdamer(raw).buildFunction(vars);
+}
+function advancedOpen(kind){
+ advancedKind=kind;const cfg=advancedDefaults[kind];if(!cfg)return;
+ $('#intro').classList.add('hide');$('#quizPage').classList.remove('open');
+ document.querySelector('main').style.display='none';$('header').style.display='none';$('#threeD').style.display='none';$('#articlePage').style.display='none';
+ $('#advancedGraphPage').style.display='block';$('#graph-tool-shortcuts').style.display='none';
+ document.body.dataset.page=kind;$('#advanced-title').textContent=cfg.title;$('#advanced-description').textContent=cfg.description;
+ const fields=$('#advanced-fields');fields.replaceChildren();
+ cfg.fields.forEach(([label,value,id])=>{const wrap=document.createElement('label');wrap.textContent=label;const input=document.createElement('input');input.id='adv-'+id;input.value=value;input.autocomplete='off';wrap.append(input);fields.append(wrap)});
+ $('#advanced-error').textContent='';advancedDraw();history.pushState({calcLabTool:kind},'', '#'+kind);
+}
+function advancedDraw(){
+ const canvas=$('#advanced-plot'),ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height;
+ ctx.clearRect(0,0,W,H);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+ const cfg=advancedDefaults[advancedKind];if(!cfg)return;
+ const start=advancedKind==='polar'?0:-Math.PI*2,end=advancedKind==='polar'?Math.PI*2:Math.PI*2;
+ let funcs;
+ try{funcs=cfg.fields.map(([,v,id])=>advancedCompile($('#adv-'+id).value,advancedKind==='polar'?['theta']:['t']))}
+ catch(e){$('#advanced-error').textContent='수식을 해석할 수 없어. sin(t), t^2처럼 입력해 줘.';return}
+ $('#advanced-error').textContent='';
+ const values=[];
+ for(let i=0;i<=900;i++){
+  const t=start+(end-start)*i/900;
+  try{const p=funcs.map(fn=>fn(t));if(p.every(Number.isFinite)&&p.every(v=>Math.abs(v)<1000))values.push({t,p})}catch(e){}
+ }
+ if(values.length<2){$('#advanced-error').textContent='그래프를 그릴 수 있는 값이 부족해.';return}
+ const xs=[],ys=[];
+ values.forEach(({t,p})=>{if(advancedKind==='polar'){xs.push(p[0]*Math.cos(t));ys.push(p[0]*Math.sin(t))}else{xs.push(p[0]);ys.push(p[1])}});
+ let xmin=Math.min(...xs),xmax=Math.max(...xs),ymin=Math.min(...ys),ymax=Math.max(...ys);
+ if(advancedKind==='vector3'){xmin=Math.min(xmin,-1.5);xmax=Math.max(xmax,1.5);ymin=Math.min(ymin,-1.5);ymax=Math.max(ymax,1.5)}
+ const pad=70,scale=Math.min((W-2*pad)/(xmax-xmin||1),(H-2*pad)/(ymax-ymin||1));
+ const cx=(xmin+xmax)/2,cy=(ymin+ymax)/2;
+ const X=x=>W/2+(x-cx)*scale,Y=y=>H/2-(y-cy)*scale;
+ ctx.strokeStyle='#e9e9e4';ctx.lineWidth=1;
+ for(let x=pad;x<W-pad;x+=50){ctx.beginPath();ctx.moveTo(x,pad);ctx.lineTo(x,H-pad);ctx.stroke()}
+ for(let y=pad;y<H-pad;y+=50){ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(W-pad,y);ctx.stroke()}
+ ctx.strokeStyle='#929b91';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(pad,H/2);ctx.lineTo(W-pad,H/2);ctx.moveTo(W/2,pad);ctx.lineTo(W/2,H-pad);ctx.stroke();
+ ctx.strokeStyle='#365448';ctx.lineWidth=3;ctx.lineJoin='round';ctx.beginPath();let begun=false;
+ values.forEach(({t,p})=>{let x,y;if(advancedKind==='polar'){x=X(p[0]*Math.cos(t));y=Y(p[0]*Math.sin(t))}else if(advancedKind==='vector2'){x=X(p[0]);y=Y(p[1])}else{x=X(p[0]-p[2]*.55);y=Y(p[1]-p[2]*.35)}
+ if(!Number.isFinite(x)||!Number.isFinite(y)){begun=false;return}if(!begun){ctx.moveTo(x,y);begun=true}else ctx.lineTo(x,y)});
+ ctx.stroke();
+ if(advancedKind==='vector3'){ctx.fillStyle='#9a7543';ctx.font='18px sans-serif';ctx.fillText('3D 투영: x−0.55z, y−0.35z',pad,H-22)}
+ $('#advanced-readout').textContent=advancedKind==='polar'?'극곡선 r=f(θ) · θ: 0 ~ 2π':advancedKind==='vector2'?'매개변수 곡선 F(t)=(x(t), y(t)) · t: −2π ~ 2π':'공간곡선 F(t)=(x(t), y(t), z(t))의 3차원 투영 · t: −2π ~ 2π';
+}
+document.querySelectorAll('[data-advanced]').forEach(b=>b.addEventListener('click',()=>advancedOpen(b.dataset.advanced)));
+$('#advanced-draw').addEventListener('click',advancedDraw);
+$('#advanced-reset').addEventListener('click',()=>{const cfg=advancedDefaults[advancedKind];cfg.fields.forEach(([,v,id])=>$('#adv-'+id).value=v);advancedDraw()});
+$('#advanced-home').addEventListener('click',()=>{history.back();if(!history.state?.calcLabTool)showHome()});
 
 const fmt=n=>Number.isFinite(n)?(Math.abs(n)<.0005?'0':n.toFixed(4)):'정의되지 않음';
 const clean=s=>String(s).replace(/\s+/g,'');
@@ -427,6 +504,7 @@ $('#admin-disc').addEventListener('click',()=>$('#admin-hub-menu').classList.tog
 $('#open-signup').addEventListener('click',()=>showAuth('signup'));
 $('#open-login').addEventListener('click',()=>showAuth('login'));
 function showHome(){
+ $('#advancedGraphPage').style.display='none';$('#graph-tool-shortcuts').style.display='flex';
  const main=document.querySelector('main'),header=document.querySelector('header'),three=$('#threeD');
  main.style.display='none';header.style.display='none';three.style.setProperty('display','none','important');$('#articlePage').style.display='none';
  $('#account-bar').style.display='none';document.body.dataset.page='home';
@@ -434,6 +512,8 @@ function showHome(){
  window.scrollTo(0,0);
 }
 function enterTool(dest,fromHistory=false){
+ if(['polar','vector2','vector3'].includes(dest)){advancedOpen(dest);return;}
+ $('#advancedGraphPage').style.display='none';$('#graph-tool-shortcuts').style.display='none';
  $('#intro').classList.add('hide');$('#hub-menu').classList.remove('open');
  const main=document.querySelector('main'),header=document.querySelector('header'),three=$('#threeD');
  main.style.display='none';header.style.display='none';three.style.setProperty('display','none','important');$('#articlePage').style.display='none';
@@ -576,10 +656,11 @@ function renderAnnouncementHistory(){
  if(!sharedContent.announcements.length){const p=document.createElement('p');p.className='history-empty';p.textContent='아직 등록된 공지가 없어.';host.append(p);return}
  sharedContent.announcements.forEach(a=>{const card=document.createElement('article');card.className='history-entry';const h=document.createElement('h3');h.textContent=a.title||'공지';const p=document.createElement('p');p.className='history-answer';p.textContent=a.content||'';const meta=document.createElement('div');meta.className='history-meta';meta.textContent='작성자: '+(a.author_name||'관리자')+' · '+(a.created_at?new Date(a.created_at).toLocaleString('ko-KR'):'날짜 미상');card.append(h,p,meta);host.append(card)});
 }
+function positionDeveloperLink(){const link=$('#developer-room-link'),bar=$('#site-announcement');if(!link||!bar)return;const visible=bar.classList.contains('show')&&bar.style.display!=='none';link.style.top=(visible?Math.max(12,bar.getBoundingClientRect().bottom+8):12)+'px';}
 function loadAnnouncement(){
  const a=sharedContent.announcement,bar=$('#site-announcement');
  if(!a||(!a.title&&!a.content)){bar.classList.remove('show');return}
- $('#announcement-title').textContent=a.title||'공지';$('#announcement-content').textContent=a.content||'';bar.classList.add('show');const collapsed=localStorage.getItem(ANNOUNCEMENT_COLLAPSED_KEY)==='1';bar.style.display=collapsed?'none':'';$('#announcement-expand').classList.toggle('show',collapsed);
+ $('#announcement-title').textContent=a.title||'공지';$('#announcement-content').textContent=a.content||'';bar.classList.add('show');const collapsed=localStorage.getItem(ANNOUNCEMENT_COLLAPSED_KEY)==='1';bar.style.display=collapsed?'none':'';$('#announcement-expand').classList.toggle('show',collapsed);requestAnimationFrame(positionDeveloperLink);
 }
 function renderQuizHistory(){
  const host=$('#quiz-history-list');host.replaceChildren();const items=sharedContent.quizHistory||[];
@@ -603,7 +684,7 @@ const ANNOUNCEMENT_COLLAPSED_KEY='calc-lab-announcement-collapsed';
 function setAnnouncementCollapsed(collapsed){
  localStorage.setItem(ANNOUNCEMENT_COLLAPSED_KEY,collapsed?'1':'0');
  $('#site-announcement').style.display=collapsed?'none':'';
- $('#announcement-expand').classList.toggle('show',collapsed&&$('#site-announcement').classList.contains('show'));
+ $('#announcement-expand').classList.toggle('show',collapsed&&$('#site-announcement').classList.contains('show'));requestAnimationFrame(positionDeveloperLink);
 }
 $('#announcement-collapse').addEventListener('click',e=>{e.stopPropagation();setAnnouncementCollapsed(true)});
 $('#announcement-expand').addEventListener('click',()=>setAnnouncementCollapsed(false));
@@ -644,6 +725,6 @@ $('#today-quiz-submit').addEventListener('click',()=>{
  const result=$('#today-quiz-result');result.textContent=resultText;result.classList.toggle('correct',correct);result.classList.toggle('wrong',!correct);
 });
 refreshSharedContent();
-setInterval(refreshSharedContent,60000);
+window.addEventListener('resize',positionDeveloperLink);setInterval(refreshSharedContent,60000);
 $('#admin-recheck').addEventListener('click',verifyAdminToken);
 </script></body></html>
