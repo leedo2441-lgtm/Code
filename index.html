@@ -517,8 +517,28 @@ $('#admin-key-change').addEventListener('click',()=>{
  $('#admin-current-key').value='';$('#admin-new-key').value='';$('#admin-new-key-confirm').value='';
  $('#admin-key-status').textContent='관리자 키를 변경했어.';
 });
+let sharedContent={announcement:null,quiz:null};
+async function refreshSharedContent(){
+ try{
+  const response=await fetch('./shared-content.json?ts='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  sharedContent=await response.json();
+  loadAnnouncement();loadTodayQuiz();
+ }catch(error){
+  console.error('공유 콘텐츠를 불러오지 못했어.',error);
+  $('#announcement-title').textContent='공유 데이터를 불러오지 못했어.';
+  $('#site-announcement').classList.add('show');
+  $('#today-quiz-question').textContent='공유 퀴즈 데이터를 불러오지 못했어. 잠시 후 다시 시도해 줘.';
+ }
+}
+function openSharedPublishIssue(payload){
+ const markerStart='<!--CONTENT_JSON_START-->',markerEnd='<!--CONTENT_JSON_END-->';
+ const body=markerStart+'\\n'+JSON.stringify(payload,null,2)+'\\n'+markerEnd;
+ const url='https://github.com/leedo2441-lgtm/Code/issues/new?title='+encodeURIComponent('[SITE-PUBLISH] 공유 콘텐츠 업데이트')+'&body='+encodeURIComponent(body);
+ window.open(url,'_blank','noopener');
+}
 function loadTodayQuiz(){
- let q=null;try{q=JSON.parse(localStorage.getItem('calc-lab-today-quiz-v1')||'null')}catch(e){}
+ const q=sharedContent.quiz;
  const today=new Date().toLocaleDateString('sv-SE');
  if(!q||q.date!==today){$('#today-quiz-question').textContent='아직 오늘의 퀴즈가 출제되지 않았어.';$('#today-quiz-answer-input').disabled=true;$('#today-quiz-submit').disabled=true;$('#today-quiz-result').textContent='';return}
  $('#today-quiz-question').textContent=q.question;
@@ -538,11 +558,10 @@ function enterQuiz(fromHistory=false){
 $('#quiz-open').addEventListener('click',enterQuiz);
 $('#quiz-home-return').addEventListener('click',()=>{if(history.state&&history.state.calcLabQuiz)history.back();else showHome()});
 $('#today-quiz-submit').addEventListener('click',()=>{
- let q=null;try{q=JSON.parse(localStorage.getItem('calc-lab-today-quiz-v1')||'null')}catch(e){}
- const today=new Date().toLocaleDateString('sv-SE'),answer=$('#today-quiz-answer-input').value.trim();
+ const q=sharedContent.quiz,today=new Date().toLocaleDateString('sv-SE'),answer=$('#today-quiz-answer-input').value.trim();
  if(!q||q.date!==today){$('#today-quiz-result').textContent='오늘 출제된 퀴즈가 없어.';return}
  if(!answer){$('#today-quiz-result').textContent='정답을 입력해 줘.';$('#today-quiz-result').className='quiz-result wrong';return}
- const normalize=s=>String(s).trim().replace(/\s+/g,'').toLocaleLowerCase();
+ const normalize=s=>String(s).trim().replace(/\\s+/g,'').toLocaleLowerCase();
  const correct=normalize(answer)===normalize(q.answer);
  const result=$('#today-quiz-result');result.className='quiz-result '+(correct?'correct':'wrong');
  result.textContent=correct?'정답이야! 맞혔어.':('아쉽지만 틀렸어. 정답은 '+q.answer+'야.');
@@ -554,12 +573,11 @@ $('#quiz-publish').addEventListener('click',()=>{
  const question=$('#quiz-question-input').value.trim(),answer=$('#quiz-answer-input').value.trim(),explanation=$('#quiz-explanation-input').value.trim();
  if(!question||!answer){$('#quiz-admin-status').textContent='문제와 정답을 모두 입력해 줘.';return}
  const date=new Date().toLocaleDateString('sv-SE');
- localStorage.setItem('calc-lab-today-quiz-v1',JSON.stringify({date,question,answer,explanation,author:currentUser}));
- $('#quiz-admin-status').textContent='오늘의 퀴즈를 게시했어.';loadTodayQuiz();
+ openSharedPublishIssue({quiz:{date,question,answer,explanation}});
+ $('#quiz-admin-status').textContent='GitHub 게시 화면을 열었어. 열린 화면에서 이슈를 등록하면 모든 방문자에게 공유돼.';
 });
 function loadAnnouncement(){
- let a=null;try{a=JSON.parse(localStorage.getItem('calc-lab-announcement-v1')||'null')}catch(e){}
- const bar=$('#site-announcement');
+ const a=sharedContent.announcement,bar=$('#site-announcement');
  if(!a||(!a.title&&!a.content)){bar.classList.remove('show');return}
  $('#announcement-title').textContent=a.title||'공지';
  $('#announcement-content').textContent=a.content||'';
@@ -569,10 +587,9 @@ $('#announcement-publish').addEventListener('click',()=>{
  if(!currentUser||!isAdmin()){$('#announcement-admin-status').textContent='관리자 권한이 필요해.';return}
  const title=$('#announcement-title-input').value.trim(),content=$('#announcement-content-input').value.trim();
  if(!title&&!content){$('#announcement-admin-status').textContent='공지 제목이나 내용을 입력해 줘.';return}
- localStorage.setItem('calc-lab-announcement-v1',JSON.stringify({title,content,updatedAt:new Date().toISOString(),author:currentUser}));
- $('#announcement-admin-status').textContent='공지를 사이트 맨 위에 게시했어.';loadAnnouncement();
+ openSharedPublishIssue({announcement:{title,content}});
+ $('#announcement-admin-status').textContent='GitHub 게시 화면을 열었어. 열린 화면에서 이슈를 등록하면 모든 방문자에게 공유돼.';
 });
-loadAnnouncement();
-loadTodayQuiz();
+refreshSharedContent();
 $('#admin-recheck').addEventListener('click',verifyAdminToken);
 </script></body></html>
