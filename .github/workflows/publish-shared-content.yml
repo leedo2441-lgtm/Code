@@ -43,6 +43,8 @@ jobs:
               path
             });
             const shared = JSON.parse(Buffer.from(file.content, 'base64').toString('utf8'));
+            shared.announcementHistory = Array.isArray(shared.announcementHistory) ? shared.announcementHistory : [];
+            shared.quizHistory = Array.isArray(shared.quizHistory) ? shared.quizHistory : [];
 
             if (Object.prototype.hasOwnProperty.call(payload, 'announcement')) {
               const a = payload.announcement;
@@ -50,12 +52,14 @@ jobs:
                   a.title.length > 120 || a.content.length > 5000) {
                 throw new Error('공지 형식이 올바르지 않습니다.');
               }
-              shared.announcement = {
+              const announcementRecord = {
                 title: a.title,
                 content: a.content,
-                updatedAt: new Date().toISOString(),
+                publishedAt: new Date().toISOString(),
                 author: issue.user.login
               };
+              shared.announcementHistory.push(announcementRecord);
+              shared.announcement = announcementRecord;
             }
 
             if (Object.prototype.hasOwnProperty.call(payload, 'quiz')) {
@@ -68,13 +72,16 @@ jobs:
                   q.explanation.length > 5000) {
                 throw new Error('퀴즈 형식이 올바르지 않습니다.');
               }
-              shared.quiz = {
+              const quizRecord = {
                 date: q.date,
                 question: q.question,
                 answer: q.answer,
                 explanation: q.explanation,
-                author: issue.user.login
+                author: issue.user.login,
+                publishedAt: new Date().toISOString()
               };
+              shared.quizHistory.push(quizRecord);
+              shared.quiz = quizRecord;
             }
 
             await github.rest.repos.createOrUpdateFileContents({
