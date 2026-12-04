@@ -60,7 +60,7 @@ jobs:
 
             if (Object.prototype.hasOwnProperty.call(payload, 'quiz')) {
               const q = payload.quiz;
-              if (!q || typeof q.date !== 'string' || !/^\\d{4}-\\d{2}-\\d{2}$/.test(q.date) ||
+              if (!q || typeof q.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(q.date) ||
                   typeof q.question !== 'string' || !q.question.trim() ||
                   typeof q.answer !== 'string' || !q.answer.trim() ||
                   typeof q.explanation !== 'string' ||
@@ -82,7 +82,7 @@ jobs:
               repo: context.repo.repo,
               path,
               message: 'Publish shared site content',
-              content: Buffer.from(JSON.stringify(shared, null, 2) + '\\n').toString('base64'),
+              content: Buffer.from(JSON.stringify(shared, null, 2) + '\n').toString('base64'),
               sha: file.sha
             });
 
