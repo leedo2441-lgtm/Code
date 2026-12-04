@@ -1,0 +1,100 @@
+name: Publish shared site content
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  publish:
+    if: github.event.issue.user.login == 'leedo2441-lgtm' && startsWith(github.event.issue.title, '[SITE-PUBLISH]')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate and publish shared content
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const body = issue.body || '';
+            const startMarker = 'CONTENT_JSON_START';
+            const endMarker = 'CONTENT_JSON_END';
+            const start = body.indexOf(startMarker);
+            const end = body.indexOf(endMarker);
+            if (start < 0 || end <= start) {
+              throw new Error('게시 데이터 구간을 찾을 수 없습니다.');
+            }
+
+            const payloadText = body.slice(start + startMarker.length, end).trim();
+            const payload = JSON.parse(payloadText);
+            const allowed = ['announcement', 'quiz'];
+            if (!payload || typeof payload !== 'object' ||
+                Object.keys(payload).some(key => !allowed.includes(key)) ||
+                Object.keys(payload).length === 0) {
+              throw new Error('허용되지 않은 게시 데이터입니다.');
+            }
+
+            const path = 'shared-content.json';
+            const { data: file } = await github.rest.repos.getContent({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              path
+            });
+            const shared = JSON.parse(Buffer.from(file.content, 'base64').toString('utf8'));
+
+            if (Object.prototype.hasOwnProperty.call(payload, 'announcement')) {
+              const a = payload.announcement;
+              if (!a || typeof a.title !== 'string' || typeof a.content !== 'string' ||
+                  a.title.length > 120 || a.content.length > 5000) {
+                throw new Error('공지 형식이 올바르지 않습니다.');
+              }
+              shared.announcement = {
+                title: a.title,
+                content: a.content,
+                updatedAt: new Date().toISOString(),
+                author: issue.user.login
+              };
+            }
+
+            if (Object.prototype.hasOwnProperty.call(payload, 'quiz')) {
+              const q = payload.quiz;
+              if (!q || typeof q.date !== 'string' || !/^\\d{4}-\\d{2}-\\d{2}$/.test(q.date) ||
+                  typeof q.question !== 'string' || !q.question.trim() ||
+                  typeof q.answer !== 'string' || !q.answer.trim() ||
+                  typeof q.explanation !== 'string' ||
+                  q.question.length > 3000 || q.answer.length > 500 ||
+                  q.explanation.length > 5000) {
+                throw new Error('퀴즈 형식이 올바르지 않습니다.');
+              }
+              shared.quiz = {
+                date: q.date,
+                question: q.question,
+                answer: q.answer,
+                explanation: q.explanation,
+                author: issue.user.login
+              };
+            }
+
+            await github.rest.repos.createOrUpdateFileContents({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              path,
+              message: 'Publish shared site content',
+              content: Buffer.from(JSON.stringify(shared, null, 2) + '\\n').toString('base64'),
+              sha: file.sha
+            });
+
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: issue.number,
+              body: '공유 콘텐츠가 저장소에 반영됐습니다. GitHub Pages 배포 후 모든 방문자에게 표시됩니다.'
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: issue.number,
+              state: 'closed'
+            });
