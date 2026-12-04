@@ -546,7 +546,8 @@ $('#today-quiz-submit').addEventListener('click',()=>{
  const correct=normalize(answer)===normalize(q.answer);
  const result=$('#today-quiz-result');result.className='quiz-result '+(correct?'correct':'wrong');
  result.textContent=correct?'정답이야! 맞혔어.':('아쉽지만 틀렸어. 정답은 '+q.answer+'야.');
- if(correct&&q.explanation)result.textContent+=' 해설: '+q.explanation;
+ result.textContent+='\\n\\n[해설] '+(q.explanation&&q.explanation.trim()?q.explanation:'아직 등록된 해설이 없어.');
+ result.style.whiteSpace='pre-wrap';
 });
 $('#quiz-publish').addEventListener('click',()=>{
  if(!currentUser||!isAdmin()){$('#quiz-admin-status').textContent='관리자 권한이 필요해.';return}
