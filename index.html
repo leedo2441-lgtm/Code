@@ -215,7 +215,20 @@ input[type=range]:focus-visible{outline-offset:5px}
 <div class="layout"><section class="panel"><h2 id="graphTitle">접선의 기울기 변화</h2><div class="graph-wrap" id="graph-wrap"><div class="graph-toolbar"><button type="button" id="zoom-in">+</button><button type="button" id="zoom-out">−</button><button type="button" id="zoom-reset">⌂</button></div><div class="graph-readout" id="graph-readout">x: −10 ~ 10 · y: −10 ~ 10</div><svg id="plot" viewBox="0 0 720 560" role="img" aria-label="확대·축소 및 이동 가능한 함수 그래프"></svg></div><div class="controls"><label for="xval" id="xlabel">관찰 위치 x = 1.00</label><input id="xval" type="range" min="-3" max="3" step=".01" value="1"></div><div class="controls" id="ncontrols"><label for="nval">적분 구간 분할</label><input id="nval" type="range" min="4" max="80" step="1" value="20"><span id="nlabel" class="hint">20개</span></div><div class="metrics" id="metrics"></div></section>
 <aside class="panel"><h2 id="sideTitle">미분의 원리</h2><div id="explain" class="explain"></div><div id="steps"></div></aside></div></main><section id="threeD"><div class="panel"><h2>삼차원 함수 계산기</h2><p class="hint">z = f(x,y) 형태의 함수를 입력해 표면 그래프를 확인해 봐. 예: x^2+y^2, sin(x)*cos(y), x*y</p><div class="three-controls"><math-field id="expr3d" aria-label="삼차원 함수 LaTeX 수식 입력" math-virtual-keyboard-policy="auto">x^2+y^2</math-field><button id="apply3d">그래프 그리기</button></div><div class="graph-wrap" id="surface-wrap"><div class="graph-toolbar"><button type="button" id="surface-zoom-in">+</button><button type="button" id="surface-zoom-out">−</button><button type="button" id="surface-reset">⌂</button></div><div class="orbit-pad" aria-label="3차원 그래프 회전"><button data-orbit="up" aria-label="위로 회전">↑</button><div><button data-orbit="left" aria-label="왼쪽으로 회전">←</button><button data-orbit="top" aria-label="위에서 보기">◎</button><button data-orbit="down" aria-label="아래로 회전">↓</button><button data-orbit="right" aria-label="오른쪽으로 회전">→</button></div></div><canvas id="surface3d" width="900" height="560" aria-label="삼차원 함수 표면 그래프"></canvas></div><div class="three-controls"><label class="hint">표시 범위 <input id="range3d" type="range" min="2" max="8" step="1" value="4"></label><span class="hint" id="range3d-label">±4</span></div><div class="hint" id="error3d"></div></div></section><section id="articlePage" style="display:none"><div class="article-shell"><h1 id="article-title"></h1><p class="article-lead" id="article-lead"></p><div id="article-content"></div></div></section><footer>수식 계산은 Nerdamer 기반이야. 그래프와 넓이는 개념을 보여주기 위한 수치 근사이며, 적분상수 C는 별도로 표시해.</footer>
 <script>
-const $=s=>document.querySelector(s);let mode='diff',expr='x^2',f=null,df=null,anti=null;
+const $=s=>document.querySelector(s);
+const SUPABASE_URL='https://migkotdfarzemlljxhhf.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_PDvpO1euiO1Vb-QxWCvfCQ_yuvRZPL5';
+if(!window.supabase?.createClient){
+  console.error('Supabase 라이브러리를 불러오지 못했습니다.');
+  window.addEventListener('DOMContentLoaded',()=>{
+    const status=document.querySelector('#auth-status');
+    if(status)status.textContent='인증 서비스를 불러오지 못했어. 페이지를 새로고침해 줘.';
+  });
+}
+const supabaseClient=window.supabase?.createClient
+  ? window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY)
+  : null;
+let mode='diff',expr='x^2',f=null,df=null,anti=null;
 const equationEditor=document.querySelector('header .inputbox'),exampleRow=document.querySelector('header .examples');
 const graphSection=document.querySelector('.layout>.panel:first-child');
 const expressionShelf=document.createElement('div');expressionShelf.className='expression-shelf';
