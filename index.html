@@ -516,7 +516,7 @@ const authStoreKey='calc-lab-demo-account-v1';const sessionKey='calc-lab-browser
 const ADMIN_KEY='dh1dhw';let currentAuthUserId='';
 const adminGrantKey=()=> 'calc-lab-admin-granted';
 function isAdmin(){try{return localStorage.getItem(adminGrantKey())==='granted'}catch(error){console.warn('관리자 권한 저장소 접근 실패:',error);return false}}
-function verifyAdminToken(){if(isAdmin()){$('#admin-panel-status').textContent='관리자 권한이 확인됐어.';$('#admin-panel').classList.add('open');loadQuizRequests();return true}$('#admin-panel-status').textContent='관리자 키를 먼저 인증해 줘.';$('#admin-panel').classList.remove('open');$('#admin-auth').classList.add('open');return false}
+function verifyAdminToken(){if(isAdmin()){$('#admin-panel-status').textContent='관리자 권한이 확인됐어.';$('#admin-panel').classList.add('open');loadQuizRequests();loadScheduledQuizzes();return true}$('#admin-panel-status').textContent='관리자 키를 먼저 인증해 줘.';$('#admin-panel').classList.remove('open');$('#admin-auth').classList.add('open');return false}
 function getAccounts(){try{return JSON.parse(localStorage.getItem(authStoreKey)||'{}')}catch(_){return {}}}
 function saveAccounts(accounts){localStorage.setItem(authStoreKey,JSON.stringify(accounts||{}))}
 function showAuth(mode){authMode=mode;$('#auth-title').textContent=mode==='signup'?'회원가입':'로그인';$('#auth-description').textContent=mode==='signup'?'사용자 ID와 비밀번호로 계정을 만들어.':'사용자 ID와 비밀번호로 로그인해.';$('#auth-id').style.display='block';$('#auth-id').value='';$('#auth-submit').textContent=mode==='signup'?'가입하기':'로그인';$('#auth-switch').textContent=mode==='signup'?'로그인으로':'회원가입으로';$('#auth-status').textContent='';$('#auth-pass').value='';$('#auth').classList.add('open')}
@@ -801,7 +801,7 @@ $('#admin-open').addEventListener('click',()=>verifyAdminToken());
 $('#admin-status-open').addEventListener('click',()=>verifyAdminToken());
 $('#admin-manage-open').addEventListener('click',()=>verifyAdminToken());
 $('#admin-close').addEventListener('click',()=>$('#admin-auth').classList.remove('open'));
-$('#admin-verify').addEventListener('click',()=>{const entered=$('#admin-key-input').value;if(entered!==ADMIN_KEY){$('#admin-auth-status').textContent='관리자 키가 올바르지 않아.';return}try{localStorage.setItem(adminGrantKey(),'granted');if(!isAdmin())throw new Error('저장값 확인 실패')}catch(error){$('#admin-auth-status').textContent='관리자 권한 저장에 실패했어. 브라우저 저장공간 설정을 확인해 줘.';return}$('#admin-auth-status').textContent='관리자 인증 완료. 이 브라우저에 관리자 권한이 저장됐어.';$('#admin-key-input').value='';$('#admin-auth').classList.remove('open');$('#admin-panel-status').textContent='관리자 권한이 확인됐어.';$('#admin-panel').classList.add('open');loadQuizRequests()});
+$('#admin-verify').addEventListener('click',()=>{const entered=$('#admin-key-input').value;if(entered!==ADMIN_KEY){$('#admin-auth-status').textContent='관리자 키가 올바르지 않아.';return}try{localStorage.setItem(adminGrantKey(),'granted');if(!isAdmin())throw new Error('저장값 확인 실패')}catch(error){$('#admin-auth-status').textContent='관리자 권한 저장에 실패했어. 브라우저 저장공간 설정을 확인해 줘.';return}$('#admin-auth-status').textContent='관리자 인증 완료. 이 브라우저에 관리자 권한이 저장됐어.';$('#admin-key-input').value='';$('#admin-auth').classList.remove('open');$('#admin-panel-status').textContent='관리자 권한이 확인됐어.';$('#admin-panel').classList.add('open');loadQuizRequests();loadScheduledQuizzes()});
 $('#admin-key-input').addEventListener('keydown',e=>{if(e.key==='Enter')$('#admin-verify').click()});
 $('#admin-panel-close').addEventListener('click',()=>$('#admin-panel').classList.remove('open'));
 // Reliable delegated handling for every homepage orb and menu button
