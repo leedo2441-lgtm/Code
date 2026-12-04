@@ -532,8 +532,8 @@ async function refreshSharedContent(){
  }
 }
 function openSharedPublishIssue(payload){
- const markerStart='<!--CONTENT_JSON_START-->',markerEnd='<!--CONTENT_JSON_END-->';
- const body=markerStart+'\\n'+JSON.stringify(payload,null,2)+'\\n'+markerEnd;
+ const markerStart='CONTENT_JSON_START',markerEnd='CONTENT_JSON_END';
+ const body=markerStart+'\n'+JSON.stringify(payload,null,2)+'\n'+markerEnd;
  const url='https://github.com/leedo2441-lgtm/Code/issues/new?title='+encodeURIComponent('[SITE-PUBLISH] 공유 콘텐츠 업데이트')+'&body='+encodeURIComponent(body);
  window.open(url,'_blank','noopener');
 }
