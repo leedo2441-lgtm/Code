@@ -463,6 +463,8 @@ document.addEventListener('click',function(e){
  if(wrap){wrap.classList.remove('menu-active');const m=wrap.querySelector('.hub-menu');if(m)m.classList.remove('open');}
  if(item.dataset.dest){enterTool(item.dataset.dest);return;}
  switch(item.id){
+  case 'open-signup': showAuth('signup'); break;
+  case 'open-login': showAuth('login'); break;
   case 'quiz-open': enterQuiz(); break;
   case 'admin-open': if(!currentUser)showAuth('login');else $('#admin-auth').classList.add('open'); break;
   case 'admin-status-open': if(!currentUser)showAuth('login');else $('#admin-panel').classList.add('open'); break;
