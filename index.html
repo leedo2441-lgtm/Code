@@ -401,7 +401,7 @@ function enterTool(dest,fromHistory=false){
 }
 window.addEventListener('popstate',e=>{if(e.state&&e.state.calcLabQuiz)enterQuiz(true);else showHome()});
 document.querySelectorAll('[data-dest]').forEach(b=>b.addEventListener('click',()=>enterTool(b.dataset.dest)));
-function updateAccount(){const logged=!!currentUser;$('#account-label').textContent=logged?currentUser+' 로그인됨':'';$('#account-bar').style.display=logged?'flex':'none';$('#intro-account').style.display='none';$('#account-disc').style.display=logged?'none':'flex'}
+function updateAccount(){const logged=!!currentUser;$('#account-label').textContent=logged?currentUser+' 로그인됨':'';$('#account-bar').style.display=logged?'flex':'none';$('#account-disc').style.display=logged?'none':'flex'}
 $('#home-return').addEventListener('click',()=>{if(history.state&&history.state.calcLabTool){history.back()}else{showHome()}});
 $('#logout').addEventListener('click',async()=>{localStorage.removeItem(sessionKey);currentUser='';await supabaseClient.auth.signOut();updateAccount();$('#intro').classList.remove('hide')});
 updateAccount();document.querySelector('main').style.display='none';$('header').style.display='none';$('#threeD').style.setProperty('display','none','important');document.body.dataset.page='home';$('#intro').classList.remove('hide');
