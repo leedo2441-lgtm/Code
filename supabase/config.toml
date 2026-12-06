@@ -3,3 +3,6 @@ verify_jwt = false
 
 [functions.admin-users1]
 verify_jwt = false
+
+[functions.hyper-api]
+verify_jwt = false
