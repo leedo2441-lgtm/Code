@@ -872,7 +872,10 @@ $('#admin-ip-ban').addEventListener('click',async()=>{
 });
 async function checkSiteAccess(){
  try{
-  const response=await fetch(SUPABASE_URL+'/functions/v1/admin-users',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({action:'check-access'})});
+  const {data:sessionData}=await supabaseClient.auth.getSession();
+  const accessHeaders={'Content-Type':'application/json','apikey':SUPABASE_PUBLISHABLE_KEY};
+  if(sessionData.session?.access_token)accessHeaders.Authorization='Bearer '+sessionData.session.access_token;
+  const response=await fetch(SUPABASE_URL+'/functions/v1/admin-users',{method:'POST',headers:accessHeaders,body:JSON.stringify({action:'check-access'})});
   if(!response.ok)return;
   const result=await response.json();
   if(result.blocked){
