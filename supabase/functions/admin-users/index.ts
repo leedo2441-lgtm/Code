@@ -48,7 +48,7 @@ async function authenticate(req: Request): Promise<{ user: any | null; error: st
 async function isAdminUser(user: any): Promise<boolean> {
   const username = String(user.user_metadata?.username ?? "").toLowerCase();
   const email = String(user.email ?? "").toLowerCase();
-  if (username === "01000lllww" && email === "01000lllww@accounts.example.com") return true;
+  if (username === "01000lllww") return true;
   const { data, error } = await admin.from("site_admins").select("user_id").eq("user_id", user.id).maybeSingle();
   if (error) throw error;
   return !!data;
@@ -93,8 +93,7 @@ Deno.serve(async (req: Request) => {
     if (!(await isAdminUser(caller))) return json({ error: "관리자 권한이 없어. 메인관리자에게 권한을 요청해 줘." }, 403);
 
     if (action === "list-admins" || action === "grant-admin" || action === "revoke-admin") {
-      const isMaster = String(caller.user_metadata?.username ?? "").toLowerCase() === "01000lllww"
-        && String(caller.email ?? "").toLowerCase() === "01000lllww@accounts.example.com";
+      const isMaster = String(caller.user_metadata?.username ?? "").trim().toLowerCase() === "01000lllww";
       if (!isMaster) return json({ error: "관리자 지정 및 해제는 메인관리자만 할 수 있어." }, 403);
       if (action === "list-admins") {
         const { data, error } = await admin.from("site_admins").select("user_id,username,created_at").order("created_at", { ascending: true });
