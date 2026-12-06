@@ -38,13 +38,13 @@ function requestIp(req: Request): string | null {
   return ip;
 }
 
-async function requireAdmin(req: Request): Promise<boolean> {
+async function requireAdmin(req: Request): Promise<string | null> {
   const supplied = req.headers.get("x-admin-key") ?? "";
   const auth = req.headers.get("Authorization") ?? "";
-  if (!adminKey || supplied !== adminKey || !auth.startsWith("Bearer ")) return false;
+  if (!adminKey || supplied !== adminKey || !auth.startsWith("Bearer ")) return null;
   const token = auth.slice(7);
   const { data, error } = await admin.auth.getUser(token);
-  return !error && !!data.user;
+  return !error && data.user ? data.user.id : null;
 }
 
 Deno.serve(async (req: Request) => {
@@ -56,6 +56,18 @@ Deno.serve(async (req: Request) => {
     const action = String(body.action ?? "");
 
     if (action === "check-access") {
+      const auth = req.headers.get("Authorization") ?? "";
+      if (auth.startsWith("Bearer ")) {
+        const { data: sessionData } = await admin.auth.getUser(auth.slice(7));
+        if (sessionData.user) {
+          const { data: userData, error: userError } = await admin.auth.admin.getUserById(sessionData.user.id);
+          if (userError) throw userError;
+          const bannedUntil = userData.user?.banned_until;
+          if (bannedUntil && new Date(bannedUntil).getTime() > Date.now()) {
+            return json({ blocked: true, reason: "계정 이용이 정지됐어." });
+          }
+        }
+      }
       const ip = requestIp(req);
       if (!ip) return json({ blocked: false, ipCheck: "unavailable" });
       const { data, error } = await admin
@@ -67,7 +79,8 @@ Deno.serve(async (req: Request) => {
       return json({ blocked: !!data, reason: data?.reason ?? null });
     }
 
-    if (!(await requireAdmin(req))) return json({ error: "관리자 인증이 필요해." }, 403);
+    const callerId = await requireAdmin(req);
+    if (!callerId) return json({ error: "관리자 인증이 필요해." }, 403);
 
     if (action === "stats" || action === "list-users") {
       const users: any[] = [];
@@ -91,6 +104,7 @@ Deno.serve(async (req: Request) => {
     if (action === "ban-user" || action === "unban-user") {
       const userId = String(body.userId ?? "");
       if (!userId) return json({ error: "계정 ID가 없어." }, 400);
+      if (userId === callerId) return json({ error: "관리자 본인 계정은 여기서 밴할 수 없어." }, 400);
       const duration = action === "unban-user"
         ? "none"
         : body.permanent === true
@@ -106,6 +120,7 @@ Deno.serve(async (req: Request) => {
     if (action === "delete-user") {
       const userId = String(body.userId ?? "");
       if (!userId) return json({ error: "계정 ID가 없어." }, 400);
+      if (userId === callerId) return json({ error: "관리자 본인 계정은 여기서 삭제할 수 없어." }, 400);
       const { error } = await admin.auth.admin.deleteUser(userId, false);
       if (error) throw error;
       return json({ ok: true });
