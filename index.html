@@ -835,7 +835,8 @@ function renderAdminUsers(result){
   const forever=document.createElement('button');forever.textContent='영구 밴';forever.className='reject';forever.addEventListener('click',()=>adminUserAction('ban-user',user.id,true));
   const unban=document.createElement('button');unban.className='secondary';unban.textContent='밴 해제';unban.addEventListener('click',()=>adminUserAction('unban-user',user.id));
   const del=document.createElement('button');del.className='reject';del.textContent='계정 삭제';del.addEventListener('click',()=>adminUserAction('delete-user',user.id));
-  actions.append(temp,forever,unban,del);card.append(name,meta,status,actions);host.append(card);
+  const grant=document.createElement('button');grant.className='secondary';grant.textContent='관리자 지정';grant.addEventListener('click',async()=>{if(!confirm(user.username+' 계정을 관리자로 지정할까?'))return;try{await adminApi({action:'grant-admin',userId:user.id});$('#admin-panel-status').textContent='관리자로 지정했어.'}catch(e){$('#admin-panel-status').textContent='관리자 지정 실패: '+e.message}});
+  actions.append(temp,forever,unban,del,grant);card.append(name,meta,status,actions);host.append(card);
  });
 }
 async function adminUserAction(action,userId,permanent=false){
