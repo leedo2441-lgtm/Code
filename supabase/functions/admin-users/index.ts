@@ -38,13 +38,17 @@ function requestIp(req: Request): string | null {
   return ip;
 }
 
-async function requireAdmin(req: Request): Promise<string | null> {
+async function requireAdmin(req: Request): Promise<{ userId: string | null; error: string | null }> {
   const supplied = req.headers.get("x-admin-key") ?? "";
   const auth = req.headers.get("Authorization") ?? "";
-  if (!adminKey || supplied !== adminKey || !auth.startsWith("Bearer ")) return null;
+  if (!adminKey) return { userId: null, error: "서버에 ADMIN_PANEL_KEY Secret이 설정되지 않았어." };
+  if (!supplied) return { userId: null, error: "관리자 키가 서버에 전달되지 않았어." };
+  if (supplied !== adminKey) return { userId: null, error: "사이트에 입력한 관리자 키와 서버 Secret이 일치하지 않아." };
+  if (!auth.startsWith("Bearer ")) return { userId: null, error: "로그인 세션 토큰이 전달되지 않았어. 다시 로그인해 줘." };
   const token = auth.slice(7);
   const { data, error } = await admin.auth.getUser(token);
-  return !error && data.user ? data.user.id : null;
+  if (error || !data.user) return { userId: null, error: "로그인 세션 검증에 실패했어. 로그아웃 후 다시 로그인해 줘." };
+  return { userId: data.user.id, error: null };
 }
 
 Deno.serve(async (req: Request) => {
@@ -79,8 +83,9 @@ Deno.serve(async (req: Request) => {
       return json({ blocked: !!data, reason: data?.reason ?? null });
     }
 
-    const callerId = await requireAdmin(req);
-    if (!callerId) return json({ error: "관리자 인증이 필요해." }, 403);
+    const adminCheck = await requireAdmin(req);
+    const callerId = adminCheck.userId;
+    if (!callerId) return json({ error: adminCheck.error ?? "관리자 인증이 필요해." }, 403);
 
     if (action === "stats" || action === "list-users") {
       const users: any[] = [];
