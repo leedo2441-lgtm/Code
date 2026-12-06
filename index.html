@@ -518,7 +518,7 @@ let authMode='signup';
 const authStoreKey='calc-lab-demo-account-v1';const sessionKey='calc-lab-browser-session-v1';let currentUser='',currentUserId='';
 let currentAuthUserId='';let adminServerKey='';
 const adminGrantKey=()=> 'calc-lab-admin-granted';
-function isAdmin(){try{return localStorage.getItem(adminGrantKey())==='granted'}catch(error){console.warn('관리자 권한 저장소 접근 실패:',error);return false}}
+function isAdmin(){return !!currentAuthUserId&&String(currentUserId||'').trim().toLowerCase()==='01000lllww'||(()=>{try{return localStorage.getItem(adminGrantKey())==='granted'}catch(error){return false}})()}
 async function verifyAdminToken(){if(!currentAuthUserId){$('#admin-panel-status').textContent='관리자 계정으로 로그인해 줘.';return false}try{const result=await adminApi({action:'stats'},'');localStorage.setItem(adminGrantKey(),'granted');$('#admin-panel-status').textContent='서버 관리자 인증이 확인됐어. 전체 계정 '+result.total+'개';$('#admin-panel').classList.add('open');renderAdminUsers(result);loadIpBans();loadQuizRequests();loadScheduledQuizzes();return true}catch(error){localStorage.removeItem(adminGrantKey());$('#admin-panel-status').textContent='관리자 권한이 없거나 인증에 실패했어: '+error.message;$('#admin-panel').classList.remove('open');return false}}
 function getAccounts(){try{return JSON.parse(localStorage.getItem(authStoreKey)||'{}')}catch(_){return {}}}
 function saveAccounts(accounts){localStorage.setItem(authStoreKey,JSON.stringify(accounts||{}))}
