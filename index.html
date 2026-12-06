@@ -281,9 +281,12 @@ body[data-page="polar"] #advancedGraphPage,body[data-page="vector2"] #advancedGr
 .quiz-request-admin-card .request-meta{color:#718074;font-size:12px}
 .quiz-request-admin-card .request-actions{display:flex;gap:8px;flex-wrap:wrap}
 .quiz-request-admin-card .request-actions .reject{background:#8a4138;border-color:#8a4138}
+
+/* Community archive and shared participation statistics */
+.community-stats{margin-top:12px;padding:10px 12px;border:1px solid #d8dfd8;border-radius:10px;background:#f2f7f1;color:#405548;font-size:13px;font-weight:650}.community-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.community-heading>button,.community-problem-card button,.community-modal-card>button:not(.community-modal-close){border:1px solid #557a63;border-radius:9px;background:#365448;color:#fff;padding:10px 14px;font:inherit;cursor:pointer}.community-problem-card{border:1px solid #dedfd5;border-radius:13px;padding:14px;margin:12px 0;background:#fff}.community-problem-card h3{margin:0 0 6px;color:#2e4638;font-size:16px;white-space:pre-wrap}.community-problem-meta{font-size:12px;color:#778176;margin-bottom:10px}.community-problem-card .community-stats{margin:8px 0 10px}.community-problem-card input{width:100%;padding:11px;border:1px solid #cbd4ca;border-radius:8px;font:inherit;margin:6px 0}.community-problem-result{white-space:pre-wrap;font-size:13px;font-weight:650;color:#405548}.community-modal{display:none;position:fixed;inset:0;z-index:1600;background:#101820bb;padding:18px;overflow:auto;place-items:center}.community-modal.open{display:grid}.community-modal-card{position:relative;width:min(560px,100%);padding:22px;border-radius:16px;background:#fffdf7;color:#26312c;box-shadow:0 18px 60px #0005}.community-modal-card h2{margin:0 0 6px;color:#365448}.community-modal-card p{color:#68756b;font-size:13px}.community-modal-card input,.community-modal-card textarea{display:block;width:100%;padding:12px;margin:9px 0;border:1px solid #cbd4ca;border-radius:9px;background:#fff;color:#26312c;font:inherit}.community-modal-close{position:absolute;right:12px;top:10px;border:0;background:transparent;color:#536357;font-size:20px;cursor:pointer}
 </style></head><body>
 <div id="site-announcement" role="button" tabindex="0" aria-label="공지 및 역대 공지 보기"><strong>📢 <span id="announcement-title"></span></strong><span id="announcement-content"></span><small style="display:block;margin-top:4px;font-size:11px;opacity:.7">눌러서 역대 공지 보기</small><button id="announcement-collapse" type="button" aria-label="공지 접기">접기 −</button></div><button id="announcement-expand" type="button" aria-label="공지 다시 펼치기">📢 공지 보기</button><a id="developer-room-link" href="https://open.kakao.com/o/pOfygHYi" target="_blank" rel="noopener noreferrer">개발자방으로 가기 ↗</a><div id="announcement-history-modal" aria-modal="true" role="dialog"><div class="history-shell"><button class="history-close" id="announcement-history-close" type="button">닫기 ✕</button><h2>📢 역대 공지</h2><div id="announcement-history-list"></div></div></div>
-<div id="graph-tool-shortcuts"><button data-advanced="polar">극곡선</button><button data-advanced="vector2">2D 벡터 함수</button><button data-advanced="vector3">3D 벡터 함수</button></div><div id="intro"><div class="intro-inner"><div class="intro-kicker">MATHEMATICS EXPLORATION LAB</div><h1>수학탐구실</h1><p class="intro-sub">중앙의 수학 원판을 눌러 원하는 도구를 선택해.</p><div class="formula-rain" aria-hidden="true"><span style="--x:8%;--y:12%;--delay:0s">limₕ→₀</span><span style="--x:65%;--y:20%;--delay:.7s">∫ₐᵇ f(x)dx</span><span style="--x:28%;--y:62%;--delay:1.4s">d/dx xⁿ</span><span style="--x:76%;--y:65%;--delay:2.1s">∇f(x,y,z)</span></div><div class="disc-pair"><div class="disc-menu-wrap"><button class="math-disc" id="math-disc" aria-label="수학 메뉴 열기"><span>d/dx</span><i>∫</i></button><div class="hub-menu" id="hub-menu" aria-label="계산 도구 메뉴"><button class="menu-up" data-dest="calculator">함수 계산기</button><button class="menu-up-right" data-dest="epsilon">엡실론-델타 논법</button><button class="menu-right" data-dest="integral">적분 원리</button><button class="menu-down-right" data-dest="history">미적분이란?</button><button class="menu-down" data-dest="3d">삼차원 함수 계산기</button><button class="menu-left" data-dest="derivative">미분 원리</button></div></div><div class="disc-menu-wrap quiz-disc-wrap"><button class="math-disc quiz-disc" id="quiz-disc" aria-label="퀴즈 메뉴 열기"><span>QUIZ</span><i>?</i></button><div class="hub-menu quiz-hub-menu" id="quiz-hub-menu" aria-label="퀴즈 메뉴"><button class="menu-up" id="quiz-open">오늘의 퀴즈</button><button class="menu-down-right" id="quiz-request-open">내가 출제자 되기</button></div></div><div class="disc-menu-wrap admin-disc-wrap"><button class="math-disc admin-disc" id="admin-disc" aria-label="관리자 메뉴 열기"><span>ADMIN</span><i>⌘</i></button><div class="hub-menu admin-hub-menu" id="admin-hub-menu" aria-label="관리자 메뉴"><button class="menu-up" id="admin-open">관리자 로그인</button><button class="menu-down" id="admin-status-open">권한 상태</button><button class="menu-left" id="admin-manage-open">관리자 설정</button></div></div><div class="disc-menu-wrap account-disc-wrap"><button class="math-disc account-disc" id="account-disc" aria-label="계정 메뉴 열기"><span>ACCOUNT</span><i>◎</i></button><div class="hub-menu account-hub-menu" id="account-hub-menu" aria-label="계정 메뉴"><button class="menu-up" id="open-signup">회원가입</button><button class="menu-down" id="open-login">로그인</button></div></div></div></div></div><section id="quizPage"><div class="quiz-page-shell"><button id="quiz-home-return" type="button">← 홈으로</button><div class="quiz-page-heading"><div class="quiz-kicker">DAILY CHALLENGE</div><h1>오늘의 퀴즈</h1><p>오늘 출제된 수학 문제를 풀어 봐.</p></div><section id="today-quiz" class="today-quiz quiz-panel open"><p id="today-quiz-question">아직 오늘의 퀴즈가 출제되지 않았어.</p><input id="today-quiz-answer-input" type="text" placeholder="정답을 입력해 줘" autocomplete="off"><button id="today-quiz-submit" type="button">정답 제출</button><p id="today-quiz-result" class="quiz-result" aria-live="polite"></p></section><button id="quiz-request-open-inline" type="button" style="display:block;width:100%;margin:14px 0;padding:14px;border:1px solid #b9c7b9;border-radius:12px;background:#365448;color:#fff;font:inherit;font-weight:700;cursor:pointer">✍️ 나도 수학 문제 출제하기</button><section id="quiz-request-panel" class="quiz-panel" style="display:none;margin-top:18px;padding:18px;background:#fffdf7;color:#26312c;border:1px solid #ded9ca;border-radius:14px"><h2 style="color:#365448">내가 출제자 되기</h2><p style="color:#68756b;font-size:13px;line-height:1.7">문제를 제출하면 관리자 검토 후 승인 여부가 결정돼. 승인된 문제는 다음 밤 12시(한국 시간)에 오늘의 퀴즈로 공개돼.</p><input id="quiz-request-question" type="text" placeholder="출제할 문제" maxlength="2000"><input id="quiz-request-answer" type="text" placeholder="정답" maxlength="500"><textarea id="quiz-request-explanation" placeholder="해설 (선택)" rows="3" maxlength="4000"></textarea><button id="quiz-request-submit" type="button">출제 요청 보내기</button><p id="quiz-request-status" class="quiz-result" aria-live="polite"></p></section><section id="rejected-problems" class="quiz-panel" style="margin-top:18px;padding:18px;background:#fffdf7;color:#26312c;border:1px solid #ded9ca;border-radius:14px">
+<div id="graph-tool-shortcuts"><button data-advanced="polar">극곡선</button><button data-advanced="vector2">2D 벡터 함수</button><button data-advanced="vector3">3D 벡터 함수</button></div><div id="intro"><div class="intro-inner"><div class="intro-kicker">MATHEMATICS EXPLORATION LAB</div><h1>수학탐구실</h1><p class="intro-sub">중앙의 수학 원판을 눌러 원하는 도구를 선택해.</p><div class="formula-rain" aria-hidden="true"><span style="--x:8%;--y:12%;--delay:0s">limₕ→₀</span><span style="--x:65%;--y:20%;--delay:.7s">∫ₐᵇ f(x)dx</span><span style="--x:28%;--y:62%;--delay:1.4s">d/dx xⁿ</span><span style="--x:76%;--y:65%;--delay:2.1s">∇f(x,y,z)</span></div><div class="disc-pair"><div class="disc-menu-wrap"><button class="math-disc" id="math-disc" aria-label="수학 메뉴 열기"><span>d/dx</span><i>∫</i></button><div class="hub-menu" id="hub-menu" aria-label="계산 도구 메뉴"><button class="menu-up" data-dest="calculator">함수 계산기</button><button class="menu-up-right" data-dest="epsilon">엡실론-델타 논법</button><button class="menu-right" data-dest="integral">적분 원리</button><button class="menu-down-right" data-dest="history">미적분이란?</button><button class="menu-down" data-dest="3d">삼차원 함수 계산기</button><button class="menu-left" data-dest="derivative">미분 원리</button></div></div><div class="disc-menu-wrap quiz-disc-wrap"><button class="math-disc quiz-disc" id="quiz-disc" aria-label="퀴즈 메뉴 열기"><span>QUIZ</span><i>?</i></button><div class="hub-menu quiz-hub-menu" id="quiz-hub-menu" aria-label="퀴즈 메뉴"><button class="menu-up" id="quiz-open">오늘의 퀴즈</button><button class="menu-down-right" id="quiz-request-open">내가 출제자 되기</button><button class="menu-left" id="community-open">문제 아카이브</button></div></div><div class="disc-menu-wrap admin-disc-wrap"><button class="math-disc admin-disc" id="admin-disc" aria-label="관리자 메뉴 열기"><span>ADMIN</span><i>⌘</i></button><div class="hub-menu admin-hub-menu" id="admin-hub-menu" aria-label="관리자 메뉴"><button class="menu-up" id="admin-open">관리자 로그인</button><button class="menu-down" id="admin-status-open">권한 상태</button><button class="menu-left" id="admin-manage-open">관리자 설정</button></div></div><div class="disc-menu-wrap account-disc-wrap"><button class="math-disc account-disc" id="account-disc" aria-label="계정 메뉴 열기"><span>ACCOUNT</span><i>◎</i></button><div class="hub-menu account-hub-menu" id="account-hub-menu" aria-label="계정 메뉴"><button class="menu-up" id="open-signup">회원가입</button><button class="menu-down" id="open-login">로그인</button></div></div></div></div></div><section id="quizPage"><div class="quiz-page-shell"><button id="quiz-home-return" type="button">← 홈으로</button><div class="quiz-page-heading"><div class="quiz-kicker">DAILY CHALLENGE</div><h1>오늘의 퀴즈</h1><p>오늘 출제된 수학 문제를 풀어 봐.</p></div><section id="today-quiz" class="today-quiz quiz-panel open"><p id="today-quiz-question">아직 오늘의 퀴즈가 출제되지 않았어.</p><input id="today-quiz-answer-input" type="text" placeholder="정답을 입력해 줘" autocomplete="off"><button id="today-quiz-submit" type="button">정답 제출</button><p id="today-quiz-result" class="quiz-result" aria-live="polite"></p><div id="today-quiz-stats" class="community-stats">참여자 0명 · 정답률 집계 중</div></section><button id="quiz-request-open-inline" type="button" style="display:block;width:100%;margin:14px 0;padding:14px;border:1px solid #b9c7b9;border-radius:12px;background:#365448;color:#fff;font:inherit;font-weight:700;cursor:pointer">✍️ 나도 수학 문제 출제하기</button><section id="quiz-request-panel" class="quiz-panel" style="display:none;margin-top:18px;padding:18px;background:#fffdf7;color:#26312c;border:1px solid #ded9ca;border-radius:14px"><h2 style="color:#365448">내가 출제자 되기</h2><p style="color:#68756b;font-size:13px;line-height:1.7">문제를 제출하면 관리자 검토 후 승인 여부가 결정돼. 승인된 문제는 다음 밤 12시(한국 시간)에 오늘의 퀴즈로 공개돼.</p><input id="quiz-request-question" type="text" placeholder="출제할 문제" maxlength="2000"><input id="quiz-request-answer" type="text" placeholder="정답" maxlength="500"><textarea id="quiz-request-explanation" placeholder="해설 (선택)" rows="3" maxlength="4000"></textarea><button id="quiz-request-submit" type="button">출제 요청 보내기</button><p id="quiz-request-status" class="quiz-result" aria-live="polite"></p></section><section id="community-section" class="quiz-panel" style="margin-top:18px;padding:18px;background:#fffdf7;color:#26312c;border:1px solid #ded9ca;border-radius:14px"><div class="community-heading"><div><h2 style="color:#365448;margin:0">🧩 문제 아카이브</h2><p style="color:#68756b;font-size:13px;margin:6px 0">회원들이 직접 올린 문제를 풀고 정답률과 참여자 수를 확인해.</p></div><button id="community-upload-open" type="button">＋ 문제 올리기</button></div><div id="community-problems-list"><p class="history-empty" style="color:#718074">문제를 불러오는 중…</p></div></section><section id="community-upload-modal" class="community-modal" aria-hidden="true"><div class="community-modal-card"><button id="community-upload-close" type="button" class="community-modal-close">✕</button><h2>문제 올리기</h2><p>문제와 정답을 등록하면 문제 아카이브에 공개돼.</p><input id="community-question" type="text" maxlength="2000" placeholder="문제 내용"><input id="community-answer" type="text" maxlength="500" placeholder="정답"><textarea id="community-explanation" rows="4" maxlength="4000" placeholder="해설 (선택)"></textarea><button id="community-upload-submit" type="button">문제 등록하기</button><p id="community-upload-status" class="quiz-result" aria-live="polite"></p></div></section><section id="rejected-problems" class="quiz-panel" style="margin-top:18px;padding:18px;background:#fffdf7;color:#26312c;border:1px solid #ded9ca;border-radius:14px">
 <h2 style="color:#365448;margin-top:0">📚 기타 문제 · 함께 풀고 토론하기</h2>
 <p style="color:#68756b;font-size:13px;line-height:1.7">오늘의 퀴즈로 승인되지 않은 문제들이 모이는 공간이야. 문제를 풀어 보고 댓글로 풀이를 나눠 봐.</p>
 <div id="rejected-problems-list"><p class="history-empty" style="color:#718074">기타 문제를 불러오는 중…</p></div>
@@ -791,6 +794,11 @@ async function reviewQuizRequest(req,decision,card,publishTime='00:00'){
  }catch(error){buttons.forEach(b=>b.disabled=false);alert('처리 실패: '+(error.message||'서버 오류'))}
 }
 $('#quiz-request-submit').addEventListener('click',submitQuizRequest);
+$('#community-open').addEventListener('click',()=>{enterQuiz();$('#community-section').scrollIntoView({behavior:'smooth',block:'start'});});
+$('#community-upload-open').addEventListener('click',()=>{$('#community-upload-modal').classList.add('open');$('#community-upload-modal').setAttribute('aria-hidden','false');});
+$('#community-upload-close').addEventListener('click',()=>{$('#community-upload-modal').classList.remove('open');$('#community-upload-modal').setAttribute('aria-hidden','true');});
+$('#community-upload-modal').addEventListener('click',e=>{if(e.target.id==='community-upload-modal'){$('#community-upload-modal').classList.remove('open');$('#community-upload-modal').setAttribute('aria-hidden','true');}});
+$('#community-upload-submit').addEventListener('click',publishCommunityProblem);
 $('#quiz-request-open-inline').addEventListener('click',()=>{enterQuiz();$('#quiz-request-panel').style.display='block';$('#quiz-request-panel').scrollIntoView({behavior:'smooth',block:'start'});});
 $('#quiz-requests-refresh').addEventListener('click',loadQuizRequests);
 $('#scheduled-quizzes-refresh').addEventListener('click',loadScheduledQuizzes);
@@ -857,6 +865,55 @@ function renderQuizHistory(){
  if(!items.length){host.innerHTML='<p class="history-empty">아직 등록된 퀴즈가 없어.</p>';return}
  items.forEach(q=>{const card=document.createElement('details');card.className='history-entry';const summary=document.createElement('summary');summary.textContent=(q.created_at?new Date(q.created_at).toLocaleDateString('ko-KR'):(q.date||'날짜 미상'))+' · '+(q.question||'퀴즈');const answer=document.createElement('p');answer.className='history-answer';answer.textContent='정답: '+(q.answer||'미등록')+'\\n해설: '+(q.explanation||'등록된 해설이 없어.');const meta=document.createElement('div');meta.className='history-meta';meta.textContent='작성자: '+(q.author_name||q.author||'관리자');card.append(summary,answer,meta);host.append(card)});
 }
+
+function quizStatKey(q){return String(q?.id||q?.created_at||q?.question||'')}
+async function loadDailyQuizStats(q){
+ const host=$('#today-quiz-stats');if(!host)return;if(!q){host.textContent='참여자 0명 · 정답률 집계 대기 중';return}
+ const {data,error}=await supabaseClient.from('quiz_attempts').select('user_id,is_correct').eq('quiz_id',quizStatKey(q));
+ if(error){host.textContent='참여 통계 설정 필요 · Supabase SQL 적용 후 표시돼';return}
+ const rows=data||[],n=new Set(rows.map(x=>x.user_id)).size,c=rows.filter(x=>x.is_correct).length;
+ host.textContent='참여자 '+n+'명 · 정답률 '+(n?Math.round(c/n*100):0)+'%';
+}
+async function loadCommunityProblems(){
+ const host=$('#community-problems-list');if(!host||!supabaseClient)return;host.textContent='문제를 불러오는 중…';
+ const {data:problems,error}=await supabaseClient.from('community_problems').select('id,question,answer,explanation,author_name,created_at').order('created_at',{ascending:false});
+ if(error){host.textContent='문제 목록을 불러오지 못했어: '+error.message+' · Supabase SQL 설정을 확인해 줘.';return}
+ if(!problems?.length){host.textContent='아직 등록된 문제가 없어. 첫 문제를 올려 봐!';return}
+ const ids=problems.map(p=>p.id),{data:attempts,error:ae}=await supabaseClient.from('community_problem_attempts').select('problem_id,user_id,is_correct').in('problem_id',ids);
+ if(ae){host.textContent='참여 통계를 불러오지 못했어: '+ae.message;return}
+ const grouped=new Map();(attempts||[]).forEach(a=>{if(!grouped.has(a.problem_id))grouped.set(a.problem_id,[]);grouped.get(a.problem_id).push(a)});
+ host.replaceChildren();
+ problems.forEach(p=>{
+  const card=document.createElement('article');card.className='community-problem-card';
+  const title=document.createElement('h3');title.textContent=p.question||'문제';
+  const meta=document.createElement('div');meta.className='community-problem-meta';meta.textContent='출제자: '+(p.author_name||'사용자')+' · '+new Date(p.created_at).toLocaleString('ko-KR');
+  const rows=grouped.get(p.id)||[];const count=()=>new Set(rows.map(a=>a.user_id)).size;
+  const stats=document.createElement('div');stats.className='community-stats';const setStats=()=>{const n=count(),c=rows.filter(a=>a.is_correct).length;stats.textContent='참여자 '+n+'명 · 정답률 '+(n?Math.round(c/n*100):0)+'%'};setStats();
+  const input=document.createElement('input');input.placeholder='정답을 입력해 봐';
+  const btn=document.createElement('button');btn.type='button';btn.textContent='정답 제출';
+  const result=document.createElement('p');result.className='community-problem-result';
+  btn.addEventListener('click',async()=>{
+   if(!currentAuthUserId){result.textContent='참여 통계를 기록하려면 먼저 로그인해 줘.';return}
+   const given=input.value.trim().replace(/\s+/g,'').toLowerCase();if(!given){result.textContent='정답을 입력해 줘.';return}
+   const ok=given===String(p.answer||'').trim().replace(/\s+/g,'').toLowerCase();btn.disabled=true;
+   const {error}=await supabaseClient.from('community_problem_attempts').upsert({problem_id:p.id,user_id:currentAuthUserId,is_correct:ok},{onConflict:'problem_id,user_id'});
+   if(error){result.textContent='기록 실패: '+error.message;btn.disabled=false;return}
+   result.textContent=(ok?'정답이야!':'아쉽지만 정답이 아니야.')+' 정답: '+p.answer+(p.explanation?' · 해설: '+p.explanation:'');
+   const {data}=await supabaseClient.from('community_problem_attempts').select('user_id,is_correct').eq('problem_id',p.id);rows.splice(0,rows.length,...(data||[]));setStats();btn.disabled=false;
+  });
+  card.append(title,meta,stats,input,btn,result);host.append(card);
+ });
+}
+async function publishCommunityProblem(){
+ const status=$('#community-upload-status');if(!currentAuthUserId){status.textContent='문제 등록은 로그인한 사용자만 할 수 있어. 먼저 로그인해 줘.';return}
+ const question=$('#community-question').value.trim(),answer=$('#community-answer').value.trim(),explanation=$('#community-explanation').value.trim();
+ if(!question||!answer){status.textContent='문제와 정답을 입력해 줘.';return}
+ const btn=$('#community-upload-submit');btn.disabled=true;
+ const {error}=await supabaseClient.from('community_problems').insert({question,answer,explanation,author_name:currentUserId||'사용자',author_id:currentAuthUserId});
+ if(error){status.textContent='등록 실패: '+error.message+' · Supabase SQL 설정을 확인해 줘.';btn.disabled=false;return}
+ $('#community-question').value='';$('#community-answer').value='';$('#community-explanation').value='';status.textContent='문제가 등록됐어!';
+ await loadCommunityProblems();btn.disabled=false;
+}
 async function refreshSharedContent(){
  if(!supabaseClient)return;
  try{
@@ -866,10 +923,12 @@ async function refreshSharedContent(){
   const now=Date.now();sharedContent.quizHistory=(quiz.data||[]).filter(row=>!row.publish_at||new Date(row.publish_at).getTime()<=now);
   loadAnnouncement();renderAnnouncementHistory();renderQuizHistory();
   await loadRejectedProblems();
+  await loadCommunityProblems();
   const q=sharedContent.quizHistory[0];$('#today-quiz-question').textContent=q?q.question:'아직 오늘의 퀴즈가 출제되지 않았어.';
  const answerInput=$('#today-quiz-answer-input'),result=$('#today-quiz-result');
  answerInput.value='';result.textContent='';result.classList.remove('correct','wrong');
  if(q){try{const saved=JSON.parse(localStorage.getItem('calc-lab-quiz-attempt-'+(q.id||q.created_at||q.question))||'null');if(saved){answerInput.value=saved.answer||'';result.textContent=saved.resultText||'';result.classList.toggle('correct',!!saved.correct);result.classList.toggle('wrong',!saved.correct);}}catch(e){console.warn('퀴즈 기록 복원 실패:',e)}}
+  await loadDailyQuizStats(q);
  }catch(error){console.error('공유 콘텐츠 불러오기 실패:',error)}
 }
 const ANNOUNCEMENT_COLLAPSED_KEY='calc-lab-announcement-collapsed';
@@ -908,13 +967,17 @@ $('#quiz-publish').addEventListener('click',async()=>{
  $('#quiz-question-input').value='';$('#quiz-answer-input').value='';$('#quiz-explanation-input').value='';
  $('#quiz-admin-status').textContent='퀴즈가 모든 방문자에게 게시됐어.';await refreshSharedContent();
 });
-$('#today-quiz-submit').addEventListener('click',()=>{
+$('#today-quiz-submit').addEventListener('click',async()=>{
  const q=sharedContent.quizHistory?.[0];if(!q){$('#today-quiz-result').textContent='아직 출제된 퀴즈가 없어.';return}
+ if(!currentAuthUserId){$('#today-quiz-result').textContent='참여 통계를 기록하려면 먼저 로그인해 줘.';return}
  const given=$('#today-quiz-answer-input').value.trim().replace(/\s+/g,'').toLowerCase(),expected=String(q.answer||'').trim().replace(/\s+/g,'').toLowerCase();
+ if(!given){$('#today-quiz-result').textContent='정답을 입력해 줘.';return}
  const correct=given===expected,resultText=(correct?'정답이야!':'아쉽지만 정답이 아니야.')+' 정답: '+q.answer+(q.explanation?' · 해설: '+q.explanation:'');
- const attempt={answer:$('#today-quiz-answer-input').value,correct,resultText,answeredAt:new Date().toISOString()};
- localStorage.setItem('calc-lab-quiz-attempt-'+(q.id||q.created_at||q.question),JSON.stringify(attempt));
  const result=$('#today-quiz-result');result.textContent=resultText;result.classList.toggle('correct',correct);result.classList.toggle('wrong',!correct);
+ const {error}=await supabaseClient.from('quiz_attempts').upsert({quiz_id:quizStatKey(q),user_id:currentAuthUserId,is_correct:correct},{onConflict:'quiz_id,user_id'});
+ if(error){result.textContent+=' · 통계 저장 실패: '+error.message;return}
+ localStorage.setItem('calc-lab-quiz-attempt-'+quizStatKey(q),JSON.stringify({answer:$('#today-quiz-answer-input').value,correct,resultText,answeredAt:new Date().toISOString()}));
+ await loadDailyQuizStats(q);
 });
 refreshSharedContent();
 window.addEventListener('resize',positionDeveloperLink);setInterval(refreshSharedContent,60000);
