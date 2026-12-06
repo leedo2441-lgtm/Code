@@ -816,7 +816,7 @@ async function refreshAdminVisibility(){const disc=$('#admin-disc');if(!disc)ret
 async function adminApi(payload,key=adminServerKey){
  const {data,error}=await supabaseClient.auth.getSession();
  if(error||!data.session?.access_token)throw new Error('로그인이 필요해.');
- const response=await fetch(SUPABASE_URL+'/functions/v1/admin-users1',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+data.session.access_token,'x-admin-key':key},body:JSON.stringify(payload)});
+ const response=await fetch(SUPABASE_URL+'/functions/v1/admin-users',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+data.session.access_token,'x-admin-key':key},body:JSON.stringify(payload)});
  const result=await response.json().catch(()=>({}));
  if(!response.ok)throw new Error(result.error||'관리자 서버 요청 실패');
  return result;
@@ -877,7 +877,7 @@ async function checkSiteAccess(){
   const {data:sessionData}=await supabaseClient.auth.getSession();
   const accessHeaders={'Content-Type':'application/json','apikey':SUPABASE_PUBLISHABLE_KEY};
   if(sessionData.session?.access_token)accessHeaders.Authorization='Bearer '+sessionData.session.access_token;
-  const response=await fetch(SUPABASE_URL+'/functions/v1/admin-users1',{method:'POST',headers:accessHeaders,body:JSON.stringify({action:'check-access'})});
+  const response=await fetch(SUPABASE_URL+'/functions/v1/admin-users',{method:'POST',headers:accessHeaders,body:JSON.stringify({action:'check-access'})});
   if(!response.ok)return;
   const result=await response.json();
   if(result.blocked){
